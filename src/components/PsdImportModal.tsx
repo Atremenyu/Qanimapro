@@ -5,7 +5,6 @@ import {
   UploadCloud,
   CheckCircle2,
   Layers,
-  Sparkles,
   Type,
   Image as ImageIcon,
   Eye,
@@ -141,7 +140,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/60">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm">
               <FileImage className="w-5 h-5" />
             </div>
             <div>
@@ -157,8 +156,10 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar importador PSD"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -176,9 +177,9 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
               onDragLeave={() => setDragOver(false)}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className={`border-2 border-dashed rounded-2xl p-10 flex flex-col items-center justify-center text-center cursor-pointer transition-all ${
+              className={`border-2 border-dashed rounded-2xl p-10 flex flex-col items-center justify-center text-center cursor-pointer transition-colors ${
                 dragOver
-                  ? 'border-blue-500 bg-blue-500/10 scale-[0.99]'
+                  ? 'border-blue-500 bg-blue-500/10'
                   : 'border-zinc-700/80 bg-zinc-950/40 hover:border-zinc-500 hover:bg-zinc-950/80'
               }`}
             >
@@ -197,7 +198,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
               {isLoading ? (
                 <div className="flex flex-col items-center gap-3 py-6">
                   <Loader2 className="w-10 h-10 text-blue-400 animate-spin" />
-                  <p className="text-sm font-semibold text-white">Extrayendo capas del archivo PSD...</p>
+                  <p className="text-sm font-semibold text-white">Extrayendo capas del archivo PSD…</p>
                   <p className="text-xs text-zinc-400">Decodificando imágenes bitmap, estilos y textos</p>
                 </div>
               ) : (
@@ -215,7 +216,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
                   </div>
                   <button
                     type="button"
-                    className="mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow-md shadow-blue-600/30 transition-all flex items-center gap-2"
+                    className="mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
                   >
                     <FolderOpen className="w-4 h-4" /> Seleccionar archivo PSD
                   </button>
@@ -295,8 +296,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <label
-                    onClick={() => setImportMode('new_comp')}
-                    className={`p-3.5 rounded-xl border cursor-pointer flex items-start gap-3 transition-all ${
+                    className={`p-3.5 rounded-xl border cursor-pointer flex items-start gap-3 transition-colors ${
                       importMode === 'new_comp'
                         ? 'border-blue-500 bg-blue-950/20 text-white'
                         : 'border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:border-zinc-700'
@@ -310,7 +310,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
                       className="mt-1 accent-blue-500"
                     />
                     <div>
-                      <span className="text-xs font-bold block text-zinc-200">
+                      <span className="text-xs font-bold block text-zinc-200 tabular-nums">
                         Crear Nueva Composición ({psdResult.width}×{psdResult.height})
                       </span>
                       <span className="text-[11px] text-zinc-400 block mt-0.5">
@@ -320,8 +320,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
                   </label>
 
                   <label
-                    onClick={() => setImportMode('insert')}
-                    className={`p-3.5 rounded-xl border cursor-pointer flex items-start gap-3 transition-all ${
+                    className={`p-3.5 rounded-xl border cursor-pointer flex items-start gap-3 transition-colors ${
                       importMode === 'insert'
                         ? 'border-blue-500 bg-blue-950/20 text-white'
                         : 'border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:border-zinc-700'
@@ -335,7 +334,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
                       className="mt-1 accent-blue-500"
                     />
                     <div>
-                      <span className="text-xs font-bold block text-zinc-200">
+                      <span className="text-xs font-bold block text-zinc-200 tabular-nums">
                         Insertar en Composición Actual ({currentComposition.width}×{currentComposition.height})
                       </span>
                       <span className="text-[11px] text-zinc-400 block mt-0.5">
@@ -412,9 +411,8 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
                   {psdResult.layerInfos.map((info, idx) => {
                     const isSelected = selectedLayerIds.has(info.id);
                     return (
-                      <div
+                      <label
                         key={info.id}
-                        onClick={() => toggleLayerSelection(info.id)}
                         className={`p-2.5 flex items-center justify-between cursor-pointer transition-colors ${
                           isSelected ? 'bg-blue-950/20 hover:bg-blue-950/30' : 'hover:bg-zinc-900/50 opacity-60'
                         }`}
@@ -423,7 +421,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
                           <input
                             type="checkbox"
                             checked={isSelected}
-                            onChange={() => {}}
+                            onChange={() => toggleLayerSelection(info.id)}
                             className="accent-blue-500 rounded"
                           />
 
@@ -476,7 +474,7 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
                             <EyeOff className="w-3.5 h-3.5 text-zinc-500" />
                           )}
                         </div>
-                      </div>
+                      </label>
                     );
                   })}
                 </div>
@@ -488,17 +486,19 @@ export const PsdImportModal: React.FC<PsdImportModalProps> = ({
         {/* Footer Actions */}
         <div className="px-6 py-4 border-t border-zinc-800 bg-zinc-950 flex items-center justify-between">
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
+            className="px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors cursor-pointer"
           >
             Cancelar
           </button>
 
           {psdResult && (
             <button
+              type="button"
               onClick={handleConfirmImport}
               disabled={selectedLayerIds.size === 0}
-              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:pointer-events-none text-white text-xs font-bold rounded-lg shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2"
+              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:pointer-events-none text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>

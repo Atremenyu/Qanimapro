@@ -2,44 +2,29 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Film,
   Edit2,
-  FileCode2,
-  FileImage,
-  Radio,
   Download,
   Layout,
   Columns,
   Rows,
-  RotateCw,
   Move,
-  MousePointer,
-  Hand,
-  Square,
-  Circle,
-  Star,
-  Hexagon,
-  Type,
   AlignLeft,
   AlignCenter,
   AlignRight,
   Maximize2,
   Grid,
+  Ruler,
   Magnet,
   Camera,
-  Play,
-  Pause,
-  RotateCcw,
-  Bot,
   Layers,
   ChevronDown,
   Check,
   Undo2,
   Redo2,
-  Sliders,
-  Sparkles,
+  Diamond,
+  Crosshair,
 } from 'lucide-react';
 import { Composition, VectorLayer, EasingType, WorkspaceLayout, ToolType } from '../types';
 import { MenuBar } from './MenuBar';
-import { realtimeSync, ConnectionStatus } from '../utils/realtimeSync';
 import { FigmaAlignAction } from '../utils/figmaTools';
 
 interface TopNavProps {
@@ -148,7 +133,6 @@ export const TopNav: React.FC<TopNavProps> = ({
   isPlaying = false,
   onTogglePlay,
   onResetTime,
-  currentTime = 0,
   viewportZoom = 1,
   onSetViewportZoom,
   onResetViewport,
@@ -169,10 +153,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   onOpenKeyframeGuide,
   onOpenLearningGuide,
   onStartInteractiveTour,
-  onOpenRealtimeModal,
-  onOpenCommandPalette,
   activeLayoutId = 'layout_default',
-  activeWorkspaceLayout,
   allWorkspaceLayouts = [],
   onSelectWorkspaceLayout,
   onOpenWorkspaceManager,
@@ -188,18 +169,11 @@ export const TopNav: React.FC<TopNavProps> = ({
   onToggleInspectorPosition,
   toolbarPosition = 'left',
   onToggleToolbarPosition,
-  activeTool = 'select',
-  onSelectTool,
 }) => {
   const [isEditingName, setIsEditingName] = useState(false);
   const [nameInput, setNameInput] = useState(composition.name);
-  const [syncStatus, setSyncStatus] = useState<ConnectionStatus>(realtimeSync.status);
   const [isZoomDropdownOpen, setIsZoomDropdownOpen] = useState(false);
   const zoomDropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    return realtimeSync.onStatusChange((s) => setSyncStatus(s));
-  }, []);
 
   useEffect(() => {
     setNameInput(composition.name);
@@ -223,22 +197,15 @@ export const TopNav: React.FC<TopNavProps> = ({
     setIsEditingName(false);
   };
 
-  const formatTimecode = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    const frames = Math.floor((seconds % 1) * composition.fps);
-    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
-  };
-
   return (
     <header className="relative z-40 flex flex-col w-full select-none shrink-0 bg-zinc-950 border-b border-zinc-800">
       {/* TIER 1: GLOBAL STUDIO MENU STRIP (32px) */}
-      <div className="h-8 px-2.5 flex items-center justify-between gap-3 border-b border-zinc-850/80 bg-zinc-950 text-xs">
+      <div className="h-8 px-2.5 flex items-center justify-between gap-3 border-b border-zinc-800/80 bg-zinc-950 text-xs">
         {/* Left: Brand + Project Title + MenuBar */}
         <div className="flex items-center gap-2 min-w-0">
           <div className="flex items-center gap-1.5 shrink-0 pr-1">
-            <div className="w-5 h-5 rounded bg-blue-600 flex items-center justify-center shadow-xs">
-              <Film className="w-3 h-3 text-white" />
+            <div className="w-5 h-5 rounded bg-blue-600 flex items-center justify-center">
+              <Film className="w-3 h-3 text-white" aria-hidden="true" />
             </div>
             <span className="font-bold text-zinc-100 tracking-tight hidden sm:inline">
               VectorMotion
@@ -252,30 +219,33 @@ export const TopNav: React.FC<TopNavProps> = ({
             <form onSubmit={handleNameSubmit} className="flex items-center">
               <input
                 type="text"
+                aria-label="Nombre del proyecto"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
                 onBlur={handleNameSubmit}
                 autoFocus
-                className="bg-zinc-900 border border-blue-500 text-zinc-100 px-1.5 py-0.5 rounded text-xs focus:outline-none w-32 font-medium"
+                className="bg-zinc-900 border border-blue-500 text-zinc-100 px-1.5 py-0.5 rounded text-xs focus:outline-none w-36 font-medium"
               />
             </form>
           ) : (
             <button
+              type="button"
               onClick={() => {
                 setNameInput(composition.name);
                 setIsEditingName(true);
               }}
               title="Clic para renombrar proyecto"
-              className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 px-1 py-0.5 rounded hover:bg-zinc-850 transition-colors max-w-[140px] truncate cursor-pointer font-medium"
+              aria-label={`Renombrar proyecto: ${composition.name}`}
+              className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 px-1.5 py-0.5 rounded hover:bg-zinc-900 transition-colors max-w-[160px] truncate cursor-pointer font-medium"
             >
               <span className="truncate">{composition.name}</span>
-              <Edit2 className="w-2.5 h-2.5 text-zinc-500 hover:text-zinc-300" />
+              <Edit2 className="w-2.5 h-2.5 text-zinc-500 shrink-0" aria-hidden="true" />
             </button>
           )}
 
           <div className="w-[1px] h-3.5 bg-zinc-800 shrink-0 hidden md:block" />
 
-          {/* Studio Standard Menus (8 standard categories) */}
+          {/* Studio Standard Menus */}
           <MenuBar
             className="hidden md:flex items-center gap-0.5 select-none relative z-40 text-xs"
             composition={composition}
@@ -348,253 +318,312 @@ export const TopNav: React.FC<TopNavProps> = ({
         </div>
 
         {/* Center: Workspace Panels Toggle Icons (Toolbar, Timeline, Inspector) */}
-        <div className="flex items-center gap-0.5 bg-zinc-900 border border-zinc-800 rounded-md p-0.5">
+        <div className="flex items-center gap-0.5 bg-zinc-900 border border-zinc-800 rounded p-0.5 shrink-0">
           {onToggleToolbarVisible && (
             <button
+              type="button"
               onClick={onToggleToolbarVisible}
               title={`Barra de Herramientas (${toolbarVisible ? 'Visible' : 'Oculta'})`}
+              aria-label={`Alternar barra de herramientas (${toolbarVisible ? 'visible' : 'oculta'})`}
+              aria-pressed={toolbarVisible}
               className={`p-1 rounded transition-colors cursor-pointer ${
-                toolbarVisible ? 'bg-zinc-800 text-blue-400 font-bold' : 'text-zinc-500 hover:text-zinc-300'
+                toolbarVisible ? 'bg-zinc-800 text-blue-400' : 'text-zinc-500 hover:text-zinc-300'
               }`}
             >
-              <Columns className="w-3.5 h-3.5" />
+              <Columns className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
           {onToggleTimelineVisible && (
             <button
+              type="button"
               onClick={onToggleTimelineVisible}
               title={`Línea de Tiempo (${timelineVisible ? 'Visible' : 'Oculta'})`}
+              aria-label={`Alternar línea de tiempo (${timelineVisible ? 'visible' : 'oculta'})`}
+              aria-pressed={timelineVisible}
               className={`p-1 rounded transition-colors cursor-pointer ${
-                timelineVisible ? 'bg-zinc-800 text-blue-400 font-bold' : 'text-zinc-500 hover:text-zinc-300'
+                timelineVisible ? 'bg-zinc-800 text-blue-400' : 'text-zinc-500 hover:text-zinc-300'
               }`}
             >
-              <Rows className="w-3.5 h-3.5" />
+              <Rows className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
           {onToggleInspectorVisible && (
             <button
+              type="button"
               onClick={onToggleInspectorVisible}
               title={`Inspector de Propiedades (${inspectorVisible ? 'Visible' : 'Oculto'})`}
+              aria-label={`Alternar inspector de propiedades (${inspectorVisible ? 'visible' : 'oculto'})`}
+              aria-pressed={inspectorVisible}
               className={`p-1 rounded transition-colors cursor-pointer ${
-                inspectorVisible ? 'bg-zinc-800 text-blue-400 font-bold' : 'text-zinc-500 hover:text-zinc-300'
+                inspectorVisible ? 'bg-zinc-800 text-blue-400' : 'text-zinc-500 hover:text-zinc-300'
               }`}
             >
-              <Layout className="w-3.5 h-3.5" />
+              <Layout className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
 
         {/* Right: Reframe + Undo/Redo + Export CTA */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Quick Dimensions Reframe */}
           {onOpenReframeModal && (
             <button
+              type="button"
               onClick={onOpenReframeModal}
               title={`Dimensiones activas: ${composition.width} × ${composition.height} px (Clic para reframe)`}
-              className="hidden sm:flex items-center gap-1 text-[11px] font-mono text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 px-2 py-0.5 rounded transition-colors cursor-pointer"
+              aria-label={`Dimensiones del lienzo: ${composition.width} por ${composition.height} píxeles`}
+              className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono tabular-nums text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 px-2 py-0.5 rounded transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Move className="w-2.5 h-2.5 text-zinc-400" />
+              <Move className="w-3 h-3 text-zinc-400" aria-hidden="true" />
               <span>{composition.width}×{composition.height}</span>
             </button>
           )}
 
-          {/* Quick Undo / Redo */}
           <div className="flex items-center gap-0.5">
             <button
+              type="button"
               onClick={onUndo}
               disabled={!canUndo}
               title="Deshacer (Ctrl+Z)"
+              aria-label="Deshacer"
               className={`p-1 rounded transition-colors cursor-pointer ${
                 canUndo ? 'text-zinc-300 hover:text-white hover:bg-zinc-800' : 'text-zinc-600 opacity-40 cursor-not-allowed'
               }`}
             >
-              <Undo2 className="w-3.5 h-3.5" />
+              <Undo2 className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
             <button
+              type="button"
               onClick={onRedo}
               disabled={!canRedo}
               title="Rehacer (Ctrl+Y)"
+              aria-label="Rehacer"
               className={`p-1 rounded transition-colors cursor-pointer ${
                 canRedo ? 'text-zinc-300 hover:text-white hover:bg-zinc-800' : 'text-zinc-600 opacity-40 cursor-not-allowed'
               }`}
             >
-              <Redo2 className="w-3.5 h-3.5" />
+              <Redo2 className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Primary Export CTA */}
           <button
+            type="button"
             onClick={onOpenExportModal}
-            className="flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 px-3 py-1 rounded shadow-xs transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 px-3 py-1 rounded transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Download className="w-3 h-3" />
+            <Download className="w-3 h-3" aria-hidden="true" />
             <span>Exportar</span>
           </button>
         </div>
       </div>
 
-      {/* TIER 2: UNIFIED CONTEXT RIBBON & TOOLS STRIP (38px) */}
-      <div className="h-9.5 px-2 bg-zinc-925 flex items-center justify-between gap-3 text-xs overflow-x-auto custom-scrollbar select-none">
-        {/* Left Section: Creation & Selection Tools */}
-        <div className="flex items-center gap-1 shrink-0">
-          {onSelectTool && (
-            <>
+      {/* TIER 2: AFTER EFFECTS VIEWER & CONTEXT STRIP (34px) */}
+      <div className="h-8.5 px-2.5 bg-zinc-900/75 flex items-center justify-between gap-3 text-xs select-none">
+        {/* Left: Viewer Guides & Contextual Layer Actions */}
+        <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto custom-scrollbar">
+          {/* Canvas Viewer Toggles */}
+          <div className="flex items-center gap-0.5 shrink-0" role="group" aria-label="Ayudas visuales del monitor">
+            {onToggleGrid && (
               <button
-                onClick={() => onSelectTool('select')}
-                title="Herramienta Selección (V)"
+                type="button"
+                onClick={onToggleGrid}
+                title={`Cuadrícula (${showGrid ? 'Activa' : 'Oculta'})`}
+                aria-label="Mostrar cuadrícula"
+                aria-pressed={showGrid}
                 className={`p-1.5 rounded transition-colors cursor-pointer ${
-                  activeTool === 'select'
-                    ? 'bg-blue-600 text-white font-bold'
-                    : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-850'
+                  showGrid ? 'text-blue-400 bg-blue-950/50' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800'
                 }`}
               >
-                <MousePointer className="w-3.5 h-3.5" />
+                <Grid className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
+            )}
+            {onToggleRulers && (
               <button
-                onClick={() => onSelectTool('hand')}
-                title="Herramienta Mano / Desplazar Lienzo (H)"
+                type="button"
+                onClick={onToggleRulers}
+                title={`Reglas métricas (${showRulers ? 'Activas' : 'Ocultas'})`}
+                aria-label="Mostrar reglas métricas"
+                aria-pressed={showRulers}
                 className={`p-1.5 rounded transition-colors cursor-pointer ${
-                  activeTool === 'hand'
-                    ? 'bg-blue-600 text-white font-bold'
-                    : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-850'
+                  showRulers ? 'text-blue-400 bg-blue-950/50' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800'
                 }`}
               >
-                <Hand className="w-3.5 h-3.5" />
+                <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
-
-              <div className="w-[1px] h-3.5 bg-zinc-800 mx-0.5" />
-            </>
-          )}
-
-          {/* Layer Creation Quick Buttons */}
-          <button
-            onClick={() => onAddLayer('text')}
-            title="Añadir Capa de Texto (T)"
-            className="p-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-850 rounded transition-colors cursor-pointer"
-          >
-            <Type className="w-3.5 h-3.5 text-blue-400" />
-          </button>
-          <button
-            onClick={() => onAddLayer('rect')}
-            title="Añadir Rectángulo (R)"
-            className="p-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-850 rounded transition-colors cursor-pointer"
-          >
-            <Square className="w-3.5 h-3.5 text-emerald-400" />
-          </button>
-          <button
-            onClick={() => onAddLayer('circle')}
-            title="Añadir Círculo (O)"
-            className="p-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-850 rounded transition-colors cursor-pointer"
-          >
-            <Circle className="w-3.5 h-3.5 text-amber-400" />
-          </button>
-          <button
-            onClick={() => onAddLayer('star')}
-            title="Añadir Estrella (S)"
-            className="p-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-850 rounded transition-colors cursor-pointer"
-          >
-            <Star className="w-3.5 h-3.5 text-purple-400" />
-          </button>
-          <button
-            onClick={() => onAddLayer('polygon')}
-            title="Añadir Polígono (P)"
-            className="p-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-850 rounded transition-colors cursor-pointer"
-          >
-            <Hexagon className="w-3.5 h-3.5 text-pink-400" />
-          </button>
-
-          <div className="w-[1px] h-3.5 bg-zinc-800 mx-0.5" />
-
-          {/* Align Helpers */}
-          {onApplyFigmaAlign && (
-            <div className="flex items-center gap-0.5">
+            )}
+            {onToggleSnap && (
               <button
-                onClick={() => onApplyFigmaAlign('alignLeft', true)}
-                title="Alinear al borde izquierdo"
-                className="p-1 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850 rounded cursor-pointer"
+                type="button"
+                onClick={onToggleSnap}
+                title={`Ajustar a guías / Snap (${snapToGrid ? 'Activo' : 'Inactivo'})`}
+                aria-label="Ajustar a guías"
+                aria-pressed={snapToGrid}
+                className={`p-1.5 rounded transition-colors cursor-pointer ${
+                  snapToGrid ? 'text-blue-400 bg-blue-950/50' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800'
+                }`}
               >
-                <AlignLeft className="w-3.5 h-3.5" />
+                <Magnet className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
+            )}
+            {onToggleSafeAreas && (
               <button
-                onClick={() => onApplyFigmaAlign('alignCenterH', true)}
-                title="Centrar horizontalmente"
-                className="p-1 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850 rounded cursor-pointer"
+                type="button"
+                onClick={onToggleSafeAreas}
+                title={`Áreas seguras de difusión (${showSafeAreas ? 'Activas' : 'Inactivas'})`}
+                aria-label="Mostrar áreas seguras"
+                aria-pressed={showSafeAreas}
+                className={`p-1.5 rounded transition-colors cursor-pointer ${
+                  showSafeAreas ? 'text-blue-400 bg-blue-950/50' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800'
+                }`}
               >
-                <AlignCenter className="w-3.5 h-3.5" />
+                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
+            )}
+            {onToggleOnionSkin && (
               <button
-                onClick={() => onApplyFigmaAlign('alignRight', true)}
-                title="Alinear al borde derecho"
-                className="p-1 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850 rounded cursor-pointer"
+                type="button"
+                onClick={onToggleOnionSkin}
+                title={`Papel cebolla / Onion Skin (${onionSkin ? 'Activo' : 'Inactivo'})`}
+                aria-label="Activar papel cebolla"
+                aria-pressed={onionSkin}
+                className={`p-1.5 rounded transition-colors cursor-pointer ${
+                  onionSkin ? 'text-amber-400 bg-amber-950/40' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800'
+                }`}
               >
-                <AlignRight className="w-3.5 h-3.5" />
+                <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
-            </div>
-          )}
-
-          <div className="w-[1px] h-3.5 bg-zinc-800 mx-0.5" />
-
-          {/* Grid, Snap & Rulers */}
-          <div className="flex items-center gap-0.5">
-            <button
-              onClick={onToggleGrid}
-              title={`Cuadrícula (${showGrid ? 'Activa' : 'Oculta'})`}
-              className={`p-1.5 rounded transition-colors cursor-pointer ${
-                showGrid ? 'text-blue-400 bg-blue-950/40' : 'text-zinc-500 hover:text-zinc-300'
-              }`}
-            >
-              <Grid className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={onToggleSnap}
-              title={`Imán / Snap a guías (${snapToGrid ? 'Activo' : 'Inactivo'})`}
-              className={`p-1.5 rounded transition-colors cursor-pointer ${
-                snapToGrid ? 'text-blue-400 bg-blue-950/40' : 'text-zinc-500 hover:text-zinc-300'
-              }`}
-            >
-              <Magnet className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={onToggleSafeAreas}
-              title={`Áreas seguras (${showSafeAreas ? 'Activas' : 'Inactivas'})`}
-              className={`p-1.5 rounded transition-colors cursor-pointer ${
-                showSafeAreas ? 'text-blue-400 bg-blue-950/40' : 'text-zinc-500 hover:text-zinc-300'
-              }`}
-            >
-              <Camera className="w-3.5 h-3.5" />
-            </button>
+            )}
           </div>
+
+          <div className="w-[1px] h-3.5 bg-zinc-800 shrink-0" />
+
+          {/* Context-Aware Section: Selection Tools vs Composition Summary */}
+          {selectedLayerIds.length > 0 ? (
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="text-[11px] font-mono tabular-nums text-blue-400 font-semibold px-1.5">
+                {selectedLayerIds.length === 1 ? '1 capa' : `${selectedLayerIds.length} capas`}
+              </span>
+
+              {onApplyFigmaAlign && (
+                <div className="flex items-center gap-0.5 border-l border-zinc-800 pl-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onApplyFigmaAlign('alignLeft', true)}
+                    title="Alinear al borde izquierdo del lienzo"
+                    aria-label="Alinear a la izquierda"
+                    className="p-1 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+                  >
+                    <AlignLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onApplyFigmaAlign('alignCenterH', true)}
+                    title="Centrar horizontalmente en el lienzo"
+                    aria-label="Centrar horizontalmente"
+                    className="p-1 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+                  >
+                    <AlignCenter className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onApplyFigmaAlign('alignRight', true)}
+                    title="Alinear al borde derecho del lienzo"
+                    aria-label="Alinear a la derecha"
+                    className="p-1 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+                  >
+                    <AlignRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+
+              {onApplyTransformAction && (
+                <button
+                  type="button"
+                  onClick={() => onApplyTransformAction('center')}
+                  title="Centrar capa en el lienzo (C)"
+                  aria-label="Centrar capa en el lienzo"
+                  className="px-2 py-0.5 rounded text-[11px] text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Crosshair className="w-3 h-3 text-zinc-400" aria-hidden="true" />
+                  <span>Centrar</span>
+                </button>
+              )}
+
+              {onAddKeyframe && (
+                <button
+                  type="button"
+                  onClick={() => onAddKeyframe('all')}
+                  title="Insertar Keyframe en el tiempo actual (K)"
+                  aria-label="Insertar keyframe en todas las propiedades"
+                  className="px-2 py-0.5 rounded text-[11px] text-amber-300 hover:text-white bg-amber-950/30 hover:bg-amber-600/80 border border-amber-500/30 flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Diamond className="w-3 h-3 fill-current" aria-hidden="true" />
+                  <span>Keyframe</span>
+                </button>
+              )}
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenCompSettings}
+              title="Ajustes de composición (Ctrl+K)"
+              className="flex items-center gap-2 px-1.5 py-0.5 rounded text-[11px] font-mono tabular-nums text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>{composition.width}×{composition.height} px</span>
+              <span className="text-zinc-600">·</span>
+              <span>{composition.duration}s</span>
+              <span className="text-zinc-600">·</span>
+              <span>{composition.fps} fps</span>
+            </button>
+          )}
         </div>
 
-        {/* Right Section: Viewport Zoom */}
+        {/* Right: Viewport Zoom & Fit */}
         <div className="flex items-center gap-1.5 shrink-0">
+          {onResetViewport && (
+            <button
+              type="button"
+              onClick={onResetViewport}
+              title="Ajustar lienzo al monitor (Ctrl+0)"
+              aria-label="Ajustar lienzo al monitor"
+              className="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white flex items-center gap-1 transition-colors cursor-pointer text-[11px] whitespace-nowrap"
+            >
+              <Maximize2 className="w-3 h-3 text-zinc-400" aria-hidden="true" />
+              <span className="hidden sm:inline">Ajustar</span>
+            </button>
+          )}
+
           <div className="relative" ref={zoomDropdownRef}>
             <button
+              type="button"
               onClick={() => setIsZoomDropdownOpen(!isZoomDropdownOpen)}
               title="Ajustar zoom del monitor"
-              className="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-zinc-300 hover:text-white flex items-center gap-1 transition-colors cursor-pointer text-xs"
+              aria-label={`Zoom del monitor: ${Math.round(viewportZoom * 100)}%`}
+              aria-expanded={isZoomDropdownOpen}
+              className="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white flex items-center gap-1 transition-colors cursor-pointer text-[11px]"
             >
-              <span className="font-mono">{Math.round(viewportZoom * 100)}%</span>
-              <ChevronDown className="w-3 h-3 text-zinc-500" />
+              <span className="font-mono tabular-nums">{Math.round(viewportZoom * 100)}%</span>
+              <ChevronDown className="w-3 h-3 text-zinc-500" aria-hidden="true" />
             </button>
 
             {isZoomDropdownOpen && (
-              <div className="absolute right-0 top-full mt-1 w-32 bg-zinc-900 border border-zinc-800 rounded-md shadow-2xl py-1 z-50 text-xs">
+              <div className="absolute right-0 top-full mt-1 w-36 bg-zinc-900 border border-zinc-800 rounded-md shadow-2xl py-1 z-50 text-xs">
                 {[0.5, 0.75, 1, 1.25, 1.5, 2].map((z) => (
                   <button
+                    type="button"
                     key={z}
                     onClick={() => {
                       if (onSetViewportZoom) onSetViewportZoom(z);
                       setIsZoomDropdownOpen(false);
                     }}
-                    className="w-full px-3 py-1 text-left text-zinc-300 hover:text-white hover:bg-blue-600 flex items-center justify-between cursor-pointer"
+                    className="w-full px-3 py-1 text-left text-zinc-300 hover:text-white hover:bg-blue-600 flex items-center justify-between cursor-pointer font-mono tabular-nums"
                   >
                     <span>{z * 100}%</span>
-                    {Math.abs(viewportZoom - z) < 0.05 && <Check className="w-3 h-3 text-white" />}
+                    {Math.abs(viewportZoom - z) < 0.05 && <Check className="w-3 h-3 text-white" aria-hidden="true" />}
                   </button>
                 ))}
                 <div className="h-[1px] bg-zinc-800 my-1" />
                 <button
+                  type="button"
                   onClick={() => {
                     if (onResetViewport) onResetViewport();
                     setIsZoomDropdownOpen(false);

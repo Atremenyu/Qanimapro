@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Sparkles,
   Play,
   Clock,
   Check,
@@ -73,15 +72,12 @@ export const MotionPresetsModal: React.FC<MotionPresetsModalProps> = ({
         {/* Header */}
         <div className="h-14 px-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/60 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
-              <Zap className="w-4 h-4 fill-current" />
+            <div className="w-8 h-8 rounded-lg bg-amber-600 flex items-center justify-center text-white">
+              <Zap className="w-4 h-4 fill-current" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-zinc-100 uppercase tracking-wider flex items-center gap-2">
-                <span>Animaciones Pre-establecidas (GSAP & Motion)</span>
-                <span className="text-[10px] bg-amber-500/20 text-amber-300 font-mono px-2 py-0.5 rounded-full border border-amber-500/30">
-                  Biblioteca Pro
-                </span>
+              <h2 className="text-sm font-bold text-zinc-100 uppercase tracking-wider">
+                Animaciones Pre-establecidas (GSAP &amp; Motion)
               </h2>
               <p className="text-[11px] text-zinc-400">
                 {selectedLayer
@@ -92,10 +88,12 @@ export const MotionPresetsModal: React.FC<MotionPresetsModalProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-zinc-100 rounded-lg hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar biblioteca de animaciones"
+            className="p-1.5 text-zinc-400 hover:text-zinc-100 rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -103,20 +101,22 @@ export const MotionPresetsModal: React.FC<MotionPresetsModalProps> = ({
         <div className="px-5 py-2.5 bg-zinc-900/40 border-b border-zinc-800/80 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setApplyAtCurrentTime(true)}
-              className={`px-2.5 py-1 rounded-md font-medium transition-all ${
+              className={`px-2.5 py-1 rounded font-medium font-mono tabular-nums transition-colors cursor-pointer ${
                 applyAtCurrentTime
-                  ? 'bg-blue-600 text-white font-semibold shadow-sm'
+                  ? 'bg-blue-600 text-white font-semibold'
                   : 'bg-zinc-850 text-zinc-400 hover:text-zinc-200'
               }`}
             >
               En cabezal actual ({currentTime.toFixed(2)}s)
             </button>
             <button
+              type="button"
               onClick={() => setApplyAtCurrentTime(false)}
-              className={`px-2.5 py-1 rounded-md font-medium transition-all ${
+              className={`px-2.5 py-1 rounded font-medium transition-colors cursor-pointer ${
                 !applyAtCurrentTime
-                  ? 'bg-blue-600 text-white font-semibold shadow-sm'
+                  ? 'bg-blue-600 text-white font-semibold'
                   : 'bg-zinc-850 text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -149,72 +149,77 @@ export const MotionPresetsModal: React.FC<MotionPresetsModalProps> = ({
         {/* Category Tabs */}
         <div className="flex border-b border-zinc-800 bg-zinc-950 px-5 overflow-x-auto shrink-0">
           <button
+            type="button"
             onClick={() => setActiveCategory('text')}
-            className={`py-3 px-3.5 font-semibold text-xs transition-all border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+            className={`py-3 px-3.5 font-semibold text-xs transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeCategory === 'text'
                 ? 'text-amber-400 border-amber-400 bg-amber-500/10'
                 : 'text-zinc-400 border-transparent hover:text-zinc-200'
             }`}
           >
-            <span>🔤 Tipografía GSAP</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 font-mono">
-              {MOTION_PRESETS.filter((p) => p.category === 'text').length}
+            <span>Tipografía GSAP</span>
+            <span className="text-[10px] text-zinc-500 font-mono tabular-nums">
+              ({MOTION_PRESETS.filter((p) => p.category === 'text').length})
             </span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveCategory('in')}
-            className={`py-3 px-3.5 font-semibold text-xs transition-all border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+            className={`py-3 px-3.5 font-semibold text-xs transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeCategory === 'in'
                 ? 'text-amber-400 border-amber-400 bg-amber-500/10'
                 : 'text-zinc-400 border-transparent hover:text-zinc-200'
             }`}
           >
-            <span>✨ Entradas Modernas</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 font-mono">
-              {MOTION_PRESETS.filter((p) => p.category === 'in').length}
+            <span>Entradas</span>
+            <span className="text-[10px] text-zinc-500 font-mono tabular-nums">
+              ({MOTION_PRESETS.filter((p) => p.category === 'in').length})
             </span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveCategory('emphasis')}
-            className={`py-3 px-3.5 font-semibold text-xs transition-all border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+            className={`py-3 px-3.5 font-semibold text-xs transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeCategory === 'emphasis'
                 ? 'text-amber-400 border-amber-400 bg-amber-500/10'
                 : 'text-zinc-400 border-transparent hover:text-zinc-200'
             }`}
           >
-            <span>💥 Énfasis</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 font-mono">
-              {MOTION_PRESETS.filter((p) => p.category === 'emphasis').length}
+            <span>Énfasis</span>
+            <span className="text-[10px] text-zinc-500 font-mono tabular-nums">
+              ({MOTION_PRESETS.filter((p) => p.category === 'emphasis').length})
             </span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveCategory('loop')}
-            className={`py-3 px-3.5 font-semibold text-xs transition-all border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+            className={`py-3 px-3.5 font-semibold text-xs transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeCategory === 'loop'
                 ? 'text-amber-400 border-amber-400 bg-amber-500/10'
                 : 'text-zinc-400 border-transparent hover:text-zinc-200'
             }`}
           >
-            <span>🔄 Bucles &amp; Loops</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 font-mono">
-              {MOTION_PRESETS.filter((p) => p.category === 'loop').length}
+            <span>Bucles &amp; Loops</span>
+            <span className="text-[10px] text-zinc-500 font-mono tabular-nums">
+              ({MOTION_PRESETS.filter((p) => p.category === 'loop').length})
             </span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveCategory('out')}
-            className={`py-3 px-3.5 font-semibold text-xs transition-all border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+            className={`py-3 px-3.5 font-semibold text-xs transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeCategory === 'out'
                 ? 'text-amber-400 border-amber-400 bg-amber-500/10'
                 : 'text-zinc-400 border-transparent hover:text-zinc-200'
             }`}
           >
-            <span>💨 Salidas</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 font-mono">
-              {MOTION_PRESETS.filter((p) => p.category === 'out').length}
+            <span>Salidas</span>
+            <span className="text-[10px] text-zinc-500 font-mono tabular-nums">
+              ({MOTION_PRESETS.filter((p) => p.category === 'out').length})
             </span>
           </button>
         </div>
@@ -256,7 +261,7 @@ export const MotionPresetsModal: React.FC<MotionPresetsModalProps> = ({
                 return (
                   <div
                     key={preset.id}
-                    className={`p-3.5 rounded-xl border transition-all flex flex-col justify-between group ${
+                    className={`p-3.5 rounded-lg border transition-colors flex flex-col justify-between group ${
                       isApplied
                         ? 'bg-emerald-950/40 border-emerald-500 text-white shadow-lg shadow-emerald-900/20'
                         : 'bg-zinc-900/60 hover:bg-zinc-900 border-zinc-800/80 hover:border-zinc-700 text-zinc-300'
@@ -297,14 +302,15 @@ export const MotionPresetsModal: React.FC<MotionPresetsModalProps> = ({
                       </span>
 
                       <button
+                        type="button"
                         disabled={!selectedLayer}
                         onClick={() => handleApply(preset)}
-                        className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none ${
+                        className={`px-3 py-1 rounded text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none ${
                           !selectedLayer
                             ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
                             : isApplied
                             ? 'bg-emerald-500 text-white'
-                            : 'bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-md shadow-amber-500/20 hover:scale-105 active:scale-95'
+                            : 'bg-amber-500 hover:bg-amber-400 text-zinc-950'
                         }`}
                       >
                         {isApplied ? (

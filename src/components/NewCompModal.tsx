@@ -2,10 +2,7 @@ import React, { useState } from 'react';
 import { Composition } from '../types';
 import {
   X,
-  Layers,
-  Sparkles,
   Check,
-  LayoutGrid,
   Monitor,
   Smartphone,
   Megaphone,
@@ -226,7 +223,7 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
         {/* Header */}
         <div className="h-14 px-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/70 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm">
               <Megaphone className="w-4 h-4 text-white" />
             </div>
             <div>
@@ -239,8 +236,10 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+            aria-label="Close new composition dialog"
+            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -255,7 +254,7 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveCategory('google_ads')}
-                className={`py-1.5 px-2 rounded-md font-medium text-center transition-all flex items-center justify-center gap-1.5 ${
+                className={`py-1.5 px-2 rounded-md font-medium text-center transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeCategory === 'google_ads'
                     ? 'bg-blue-600 text-white shadow-sm font-semibold'
                     : 'text-zinc-400 hover:text-zinc-200'
@@ -268,7 +267,7 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveCategory('social')}
-                className={`py-1.5 px-2 rounded-md font-medium text-center transition-all flex items-center justify-center gap-1.5 ${
+                className={`py-1.5 px-2 rounded-md font-medium text-center transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeCategory === 'social'
                     ? 'bg-blue-600 text-white shadow-sm font-semibold'
                     : 'text-zinc-400 hover:text-zinc-200'
@@ -281,7 +280,7 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveCategory('web')}
-                className={`py-1.5 px-2 rounded-md font-medium text-center transition-all flex items-center justify-center gap-1.5 ${
+                className={`py-1.5 px-2 rounded-md font-medium text-center transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeCategory === 'web'
                     ? 'bg-blue-600 text-white shadow-sm font-semibold'
                     : 'text-zinc-400 hover:text-zinc-200'
@@ -297,20 +296,22 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
               {filteredPresets.map((preset, index) => {
                 const isSelected = width === preset.width && height === preset.height;
                 return (
-                  <div
+                  <button
                     key={preset.name}
+                    type="button"
                     onClick={() => handleSelectPreset(preset, index)}
-                    className={`p-3 rounded-lg border transition-all cursor-pointer flex items-start justify-between ${
+                    aria-pressed={isSelected}
+                    className={`w-full text-left p-3 rounded-lg border transition-colors cursor-pointer flex items-start justify-between ${
                       isSelected
                         ? 'bg-blue-950/40 border-blue-500/80 ring-1 ring-blue-500/50'
                         : 'bg-zinc-900/60 border-zinc-800/80 hover:bg-zinc-900 hover:border-zinc-700'
                     }`}
                   >
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-zinc-100">{preset.name}</span>
                         {preset.category === 'google_ads' && (
-                          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/60">
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/60">
                             AdSense
                           </span>
                         )}
@@ -321,14 +322,14 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
                     </div>
 
                     <div className="text-right shrink-0 ml-2">
-                      <span className="text-xs font-mono font-bold text-blue-400 block">
+                      <span className="text-xs font-mono font-bold text-blue-400 block tabular-nums">
                         {preset.width} × {preset.height}
                       </span>
-                      <span className="text-[10px] text-zinc-500 font-mono">
+                      <span className="text-[10px] text-zinc-500 font-mono tabular-nums">
                         {preset.duration}s @ {preset.fps}fps
                       </span>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -339,7 +340,7 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
             <div className="space-y-3.5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-300 border-b border-zinc-800 pb-2 flex items-center justify-between">
                 <span>Composition Parameters</span>
-                <span className="text-[11px] font-mono text-blue-400">
+                <span className="text-[11px] font-mono text-blue-400 tabular-nums">
                   {width} × {height} px
                 </span>
               </h3>
@@ -470,7 +471,7 @@ export const NewCompModal: React.FC<NewCompModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold flex items-center gap-2 shadow-lg shadow-blue-600/30 cursor-pointer"
+                className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Create Composition</span>

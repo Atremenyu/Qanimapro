@@ -26,7 +26,7 @@ import {
   ShoppingBag,
   Briefcase,
   Search,
-  Sparkles,
+  FolderOpen,
   Cake,
   Wrench,
 } from 'lucide-react';
@@ -193,24 +193,20 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
         <div className="h-16 px-6 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/70 shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-sm">
-              <Sparkles className="w-5 h-5 text-white" />
+              <Layers className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold text-zinc-100">
-                  Biblioteca de Plantillas &amp; Anuncios Animados
-                </h2>
-                <span className="text-[11px] font-mono text-zinc-400">
-                  Colección 2026
-                </span>
-              </div>
+              <h2 className="text-sm sm:text-base font-bold text-zinc-100">
+                Biblioteca de Plantillas y Anuncios Animados
+              </h2>
               <p className="text-xs text-zinc-400">
-                Anuncios modernos de alto impacto listos para personalizar y exportar
+                Anuncios vectoriales editables con reframe adaptable y exportación HTML5
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => {
                 onNewBlankComposition();
                 onClose();
@@ -221,7 +217,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
               <span>Lienzo en Blanco</span>
             </button>
             <button
+              type="button"
               onClick={onClose}
+              aria-label="Cerrar biblioteca de plantillas"
               className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
               title="Cerrar (Esc)"
             >
@@ -233,8 +231,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
         {/* Category Tabs Strip */}
         <div className="px-6 py-2.5 bg-zinc-900/40 border-b border-zinc-800/80 flex items-center gap-1.5 overflow-x-auto custom-scrollbar shrink-0">
           <button
+            type="button"
             onClick={() => setSelectedCategory('todos')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
               selectedCategory === 'todos'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850'
@@ -244,8 +243,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
             <span>Todos ({TEMPLATE_CATALOG.length})</span>
           </button>
           <button
+            type="button"
             onClick={() => setSelectedCategory('restaurantes')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
               selectedCategory === 'restaurantes'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850'
@@ -255,8 +255,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
             <span>Restaurantes</span>
           </button>
           <button
+            type="button"
             onClick={() => setSelectedCategory('pastelerias')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
               selectedCategory === 'pastelerias'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850'
@@ -266,8 +267,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
             <span>Pastelerías &amp; Reposterías</span>
           </button>
           <button
+            type="button"
             onClick={() => setSelectedCategory('talleres')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
               selectedCategory === 'talleres'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850'
@@ -277,8 +279,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
             <span>Talleres &amp; Oficios</span>
           </button>
           <button
+            type="button"
             onClick={() => setSelectedCategory('productos')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
               selectedCategory === 'productos'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850'
@@ -288,8 +291,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
             <span>Productos</span>
           </button>
           <button
+            type="button"
             onClick={() => setSelectedCategory('servicios')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
               selectedCategory === 'servicios'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850'
@@ -299,8 +303,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
             <span>Servicios</span>
           </button>
           <button
+            type="button"
             onClick={() => setSelectedCategory('eventos')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
               selectedCategory === 'eventos'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850'
@@ -359,8 +364,8 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
             <div className="flex-1 p-3.5 overflow-y-auto custom-scrollbar space-y-2.5">
               {filteredTemplates.length === 0 ? (
                 <div className="py-12 px-4 text-center flex flex-col items-center justify-center">
-                  <div className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500 mb-2.5 text-base">
-                    📁
+                  <div className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500 mb-2.5">
+                    <FolderOpen className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h4 className="text-xs font-semibold text-zinc-200 mb-1">
                     No hay plantillas que coincidan
@@ -369,6 +374,7 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
                     Prueba cambiando la categoría, relación de aspecto o limpiando la búsqueda.
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
                       setSelectedCategory('todos');
                       setSelectedAspect('todos');
@@ -383,22 +389,24 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
                 filteredTemplates.map((template) => {
                   const isSelected = template.id === selectedTemplateId;
                   return (
-                    <div
+                    <button
                       key={template.id}
+                      type="button"
                       onClick={() => {
                         setSelectedTemplateId(template.id);
                         setPreviewTime(0);
                       }}
-                      className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                      aria-pressed={isSelected}
+                      className={`w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between gap-2 ${
                         isSelected
-                          ? 'bg-blue-950/30 border-blue-500 shadow-md ring-1 ring-blue-500/40'
+                          ? 'bg-blue-950/30 border-blue-500 shadow-sm ring-1 ring-blue-500/40'
                           : 'bg-zinc-900/50 border-zinc-800/80 hover:bg-zinc-900 hover:border-zinc-700'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="space-y-0.5">
+                      <div className="flex items-start justify-between gap-2 w-full">
+                        <div className="space-y-0.5 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-mono font-bold text-blue-400">
+                            <span className="text-[10px] font-mono font-bold text-blue-400 tabular-nums">
                               {template.aspectRatio}
                             </span>
                             <span className="text-zinc-600 text-[10px]">·</span>
@@ -425,14 +433,14 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
                         {template.description}
                       </p>
 
-                      <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 font-mono pt-1 border-t border-zinc-850/80">
+                      <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 font-mono tabular-nums pt-1 border-t border-zinc-850/80 w-full">
                         <span>{template.recommendedSize}</span>
                         <span aria-hidden="true">·</span>
                         <span>{template.composition.duration}s</span>
                         <span aria-hidden="true">·</span>
                         <span>{template.composition.layers.length} capas</span>
                       </div>
-                    </div>
+                    </button>
                   );
                 })
               )}
@@ -751,9 +759,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
               </div>
 
               {/* Floating Size Tag */}
-              <div className="absolute top-3 right-3 bg-zinc-950/90 border border-zinc-800 text-[10px] font-mono text-zinc-300 px-2.5 py-1 rounded-md shadow-lg backdrop-blur-sm flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Vista Previa en Vivo 60fps</span>
+              <div className="absolute top-3 right-3 bg-zinc-950/90 border border-zinc-800 text-[10px] font-mono text-zinc-300 px-2.5 py-1 rounded-md shadow-lg flex items-center gap-1.5 tabular-nums">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>Vista Previa 60fps</span>
               </div>
             </div>
 
@@ -762,7 +770,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
               {/* Scrubber Bar */}
               <div className="flex items-center gap-3">
                 <button
+                  type="button"
                   onClick={() => setIsPreviewPlaying(!isPreviewPlaying)}
+                  aria-label={isPreviewPlaying ? 'Pausar vista previa' : 'Reproducir vista previa'}
                   className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white transition-colors cursor-pointer"
                   title={isPreviewPlaying ? 'Pausar' : 'Reproducir'}
                 >
@@ -770,7 +780,9 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => setPreviewTime(0)}
+                  aria-label="Reiniciar vista previa"
                   className="p-1.5 rounded-lg bg-zinc-850 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
                   title="Reiniciar a 0s"
                 >
@@ -779,6 +791,7 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
 
                 <input
                   type="range"
+                  aria-label="Tiempo de vista previa"
                   min={0}
                   max={adaptedComposition.duration}
                   step={0.01}
@@ -790,14 +803,14 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
                   className="flex-1 accent-blue-500 cursor-pointer h-1.5 bg-zinc-800 rounded-lg appearance-none"
                 />
 
-                <span className="text-[11px] font-mono text-zinc-400 w-16 text-right shrink-0">
+                <span className="text-[11px] font-mono tabular-nums text-zinc-400 w-20 text-right shrink-0">
                   {previewTime.toFixed(2)}s / {adaptedComposition.duration.toFixed(1)}s
                 </span>
               </div>
 
               {/* Master Use Template CTA */}
               <div className="flex items-center justify-between pt-1">
-                <div className="flex items-center gap-2 text-xs text-zinc-400">
+                <div className="flex items-center gap-2 text-xs text-zinc-400 tabular-nums">
                   <Layers className="w-4 h-4 text-blue-400" />
                   <span>
                     {adaptedComposition.layers.length} Capas Vectoriales animadas
@@ -806,14 +819,16 @@ export const PresetLibraryModal: React.FC<PresetLibraryModalProps> = ({
 
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
                     onClick={onClose}
                     className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850 transition-colors cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
+                    type="button"
                     onClick={handleApplyTemplate}
-                    className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-blue-600/30 transition-all cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-colors cursor-pointer tabular-nums"
                   >
                     <span>Cargar en el Editor ({targetDimensions.width} × {targetDimensions.height})</span>
                     <ArrowRight className="w-4 h-4" />

@@ -17,7 +17,6 @@ import {
   Download,
   Code2,
   FileCode,
-  Sparkles,
   Zap,
   Repeat,
   RotateCw,
@@ -185,51 +184,53 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         {/* Header */}
         <div className="h-14 px-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/60 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-              <Megaphone className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center">
+              <Megaphone className="w-4 h-4 text-white" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
-                Export Google Ads / AdSense HTML5 Banner
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800/60 font-mono">
-                  {vectorKb} KB (IAB &amp; AdSense Compliant)
+              <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2.5">
+                <span>Exportar Google Ads / HTML5 Banner</span>
+                <span className="text-[11px] text-emerald-400 font-mono tabular-nums">
+                  {vectorKb} KB · IAB &amp; AdSense
                 </span>
               </h2>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar diálogo de exportación"
+            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Benchmarks & Ad Policy Strip */}
         <div className="bg-zinc-900/40 border-b border-zinc-800/80 px-5 py-2 flex items-center justify-between text-xs flex-wrap gap-2">
-          <div className="flex items-center gap-4 text-zinc-400">
-            <div className="flex items-center gap-1.5 font-mono text-emerald-400 font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="flex items-center gap-4 text-zinc-400 font-mono tabular-nums">
+            <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
               <span>Ad Size: {composition.width} × {composition.height} px</span>
             </div>
             <span className="text-zinc-700">|</span>
-            <span className="text-zinc-400 font-mono">
+            <span className="text-zinc-400">
               Weight: <strong className="text-zinc-200">~{vectorKb} KB</strong> (150KB limit)
             </span>
             <span className="text-zinc-700">|</span>
-            <span className="text-zinc-400 font-mono">
+            <span className="text-zinc-400">
               Base Duration: <strong className="text-zinc-200">{composition.duration}s</strong>
             </span>
             <span className="text-zinc-700">|</span>
-            <span className="text-zinc-400 font-mono flex items-center gap-1">
-              <Clock className="w-3 h-3 text-blue-400" />
+            <span className="text-zinc-400 flex items-center gap-1">
+              <Clock className="w-3 h-3 text-blue-400" aria-hidden="true" />
               Total Playtime: <strong className="text-blue-300">{totalAnimSecs}</strong>
             </span>
           </div>
 
           <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-mono">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
-            Sin controles visibles • Autoplay 60FPS • ClickTag listo
+            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" aria-hidden="true" />
+            Sin controles visibles · Autoplay 60FPS · ClickTag listo
           </div>
         </div>
 
@@ -279,7 +280,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 : 'border-transparent hover:text-zinc-200'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>React Component (.tsx)</span>
           </button>
 
@@ -342,7 +343,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                     <button
                       key={s}
                       onClick={() => setPreviewScale(s)}
-                      className={`px-1.5 py-0.5 rounded text-[9px] font-mono transition-all ${
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-mono tabular-nums transition-colors ${
                         previewScale === s
                           ? 'bg-blue-600 text-white font-bold'
                           : 'bg-zinc-800 text-zinc-400 hover:text-zinc-200'
@@ -413,26 +414,27 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
                     onClick={() => setIsResponsive(false)}
-                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex items-center justify-center gap-1.5 transition-all ${
+                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex items-center justify-center gap-1.5 transition-colors ${
                       !isResponsive
-                        ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300 shadow-sm'
+                        ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300'
                         : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
                     }`}
                   >
-                    <Maximize2 className="w-3 h-3" />
-                    <span>📐 Medida Exacta ({composition.width}×{composition.height}px)</span>
+                    <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                    <span>Medida Exacta ({composition.width}×{composition.height}px)</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => setIsResponsive(true)}
-                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex items-center justify-center gap-1.5 transition-all ${
+                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex items-center justify-center gap-1.5 transition-colors ${
                       isResponsive
-                        ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300 shadow-sm'
+                        ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300'
                         : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
                     }`}
                   >
-                    <Smartphone className="w-3 h-3" />
-                    <span>📱 Adaptable al Iframe</span>
+                    <Smartphone className="w-3 h-3" aria-hidden="true" />
+                    <span>Adaptable al Iframe</span>
                   </button>
                 </div>
                 <p className="text-[10px] text-zinc-400 leading-tight">
@@ -458,37 +460,39 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 <div className="grid grid-cols-3 gap-1.5">
                   <button
                     onClick={() => setLoopMode('infinite')}
-                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex flex-col items-center gap-1 transition-all ${
+                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex flex-col items-center gap-1 transition-colors ${
                       loopMode === 'infinite'
-                        ? 'bg-blue-600/20 border-blue-500 text-blue-300 shadow-sm'
+                        ? 'bg-blue-600/20 border-blue-500 text-blue-300'
                         : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
                     }`}
                   >
-                    <RotateCw className="w-3 h-3" />
+                    <RotateCw className="w-3 h-3" aria-hidden="true" />
                     <span>Bucle Infinito</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => setLoopMode('repeat')}
-                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex flex-col items-center gap-1 transition-all ${
+                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex flex-col items-center gap-1 transition-colors ${
                       loopMode === 'repeat'
-                        ? 'bg-blue-600/20 border-blue-500 text-blue-300 shadow-sm'
+                        ? 'bg-blue-600/20 border-blue-500 text-blue-300'
                         : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
                     }`}
                   >
-                    <Repeat className="w-3 h-3" />
+                    <Repeat className="w-3 h-3" aria-hidden="true" />
                     <span>Repetir N veces</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => setLoopMode('once')}
-                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex flex-col items-center gap-1 transition-all ${
+                    className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex flex-col items-center gap-1 transition-colors ${
                       loopMode === 'once'
-                        ? 'bg-blue-600/20 border-blue-500 text-blue-300 shadow-sm'
+                        ? 'bg-blue-600/20 border-blue-500 text-blue-300'
                         : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
                     }`}
                   >
-                    <Play className="w-3 h-3" />
+                    <Play className="w-3 h-3" aria-hidden="true" />
                     <span>1 sola vez</span>
                   </button>
                 </div>
@@ -577,21 +581,22 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   <div className="grid grid-cols-2 gap-1.5">
                     <button
                       onClick={() => setImageExportMode('files')}
-                      className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                         imageExportMode === 'files'
-                          ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300 shadow-sm'
+                          ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300'
                           : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
                       }`}
                     >
-                      <Archive className="w-3 h-3 text-emerald-400" />
+                      <Archive className="w-3 h-3 text-emerald-400" aria-hidden="true" />
                       <span>Archivos + ZIP</span>
                     </button>
 
                     <button
+                      type="button"
                       onClick={() => setImageExportMode('base64')}
-                      className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      className={`py-1.5 px-2 rounded text-[10px] font-semibold border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                         imageExportMode === 'base64'
-                          ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300 shadow-sm'
+                          ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300'
                           : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
                       }`}
                     >
@@ -653,27 +658,29 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   <button
                     onClick={handleDownloadZip}
                     disabled={isZipping}
-                    className="w-full py-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                   >
-                    <Archive className="w-4 h-4" />
+                    <Archive className="w-4 h-4" aria-hidden="true" />
                     <span>
                       {isZipping ? 'Generando ZIP...' : 'Descargar Paquete ZIP (HTML + Imágenes)'}
                     </span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={handleDownload}
                     className="w-full py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 text-[11px] font-mono flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-zinc-800"
                   >
-                    <Download className="w-3 h-3" />
+                    <Download className="w-3 h-3" aria-hidden="true" />
                     <span>Descargar solo archivo .HTML</span>
                   </button>
                 </>
               ) : (
                 <>
                   <button
+                    type="button"
                     onClick={handleDownload}
-                    className="w-full py-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 transition-all cursor-pointer"
+                    className="w-full py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>

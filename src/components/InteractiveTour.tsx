@@ -3,8 +3,7 @@ import {
   X,
   ChevronRight,
   ChevronLeft,
-  Sparkles,
-  Compass,
+  Info,
   PenTool,
   Layers,
   Diamond,
@@ -118,8 +117,10 @@ export const InteractiveTour: React.FC<InteractiveTourProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="text-zinc-500 hover:text-white p-1 rounded-md hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar tour guiado"
+            className="text-zinc-500 hover:text-white p-1 rounded-md hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -128,8 +129,9 @@ export const InteractiveTour: React.FC<InteractiveTourProps> = ({
         {/* Body */}
         <div className="py-3.5 space-y-3">
           <p className="text-xs text-zinc-300 leading-relaxed">{currentStep.desc}</p>
-          <div className="p-2.5 rounded-lg bg-blue-950/30 border border-blue-900/40 text-[11px] text-blue-200 leading-relaxed">
-            💡 <strong>Consejo Pro:</strong> {currentStep.tip}
+          <div className="p-2.5 rounded-lg bg-blue-950/30 border border-blue-900/40 text-[11px] text-blue-200 leading-relaxed flex items-start gap-2">
+            <Info className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+            <span><strong>Consejo:</strong> {currentStep.tip}</span>
           </div>
         </div>
 
@@ -140,12 +142,12 @@ export const InteractiveTour: React.FC<InteractiveTourProps> = ({
             {tourSteps.map((_, idx) => (
               <div
                 key={idx}
-                className={`h-1.5 rounded-full transition-all ${
+                className={`h-1.5 rounded-full transition-[width,background-color] ${
                   idx === currentStepIndex ? 'w-4 bg-blue-500' : 'w-1.5 bg-zinc-700'
                 }`}
               />
             ))}
-            <span className="text-[10px] text-zinc-500 font-mono ml-2">
+            <span className="text-[10px] text-zinc-500 font-mono tabular-nums ml-2">
               {currentStepIndex + 1}/{tourSteps.length}
             </span>
           </div>
@@ -154,8 +156,9 @@ export const InteractiveTour: React.FC<InteractiveTourProps> = ({
           <div className="flex items-center gap-2">
             {currentStepIndex > 0 && (
               <button
+                type="button"
                 onClick={() => setCurrentStepIndex((p) => p - 1)}
-                className="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs font-medium border border-zinc-800 flex items-center gap-1 transition-colors"
+                className="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs font-medium border border-zinc-800 flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-3 h-3" />
                 <span>Anterior</span>
@@ -164,19 +167,21 @@ export const InteractiveTour: React.FC<InteractiveTourProps> = ({
 
             {!isLast ? (
               <button
+                type="button"
                 onClick={() => setCurrentStepIndex((p) => p + 1)}
-                className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-600/30 flex items-center gap-1 transition-all"
+                className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <span>Siguiente</span>
                 <ChevronRight className="w-3 h-3" />
               </button>
             ) : (
               <button
+                type="button"
                 onClick={() => {
                   onClose();
                   if (onOpenGuidesModal) onOpenGuidesModal();
                 }}
-                className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/30 flex items-center gap-1 transition-all"
+                className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Finalizar Tour</span>

@@ -7,7 +7,7 @@ import {
   PenTool,
   Eye,
   Type,
-  Sparkles,
+  Star,
   Sliders,
   Palette,
   Layers,
@@ -40,7 +40,7 @@ const AVAILABLE_ICONS = [
   { id: 'pen-tool', label: 'Vector', icon: PenTool },
   { id: 'eye', label: 'Visor', icon: Eye },
   { id: 'type', label: 'Texto', icon: Type },
-  { id: 'sparkles', label: 'Efectos', icon: Sparkles },
+  { id: 'sparkles', label: 'Efectos', icon: Star },
   { id: 'sliders', label: 'Ajustes', icon: Sliders },
   { id: 'palette', label: 'Color', icon: Palette },
   { id: 'layers', label: 'Capas', icon: Layers },
@@ -93,10 +93,12 @@ export const SaveLayoutQuickModal: React.FC<SaveLayoutQuickModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Cerrar"
             className="p-1 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -147,7 +149,7 @@ export const SaveLayoutQuickModal: React.FC<SaveLayoutQuickModalProps> = ({
                     type="button"
                     onClick={() => setSelectedIcon(ic.id)}
                     title={ic.label}
-                    className={`p-2 rounded flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                    className={`p-2 rounded flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-blue-600 text-white shadow-xs font-bold'
                         : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850'
@@ -210,7 +212,7 @@ export const SaveLayoutQuickModal: React.FC<SaveLayoutQuickModalProps> = ({
             <button
               type="submit"
               disabled={!name.trim()}
-              className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold transition-all flex items-center gap-1.5 shadow-md shadow-blue-600/20 cursor-pointer"
+              className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>Guardar Espacio</span>

@@ -30,7 +30,6 @@ import {
   RotateCw,
   SunMedium,
   Crosshair,
-  Sparkles,
   Paintbrush,
   Square,
   Circle,
@@ -293,47 +292,6 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
   const [isStockPickerOpen, setIsStockPickerOpen] = useState(false);
   const imageReplaceInputRef = useRef<HTMLInputElement>(null);
 
-  // Swipe / Drag to Dismiss state
-  const [dragOffset, setDragOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const startXRef = useRef<number | null>(null);
-  const startTimeRef = useRef<number>(0);
-
-  // Drag to dismiss gestures (Only active from the edge tab/handle)
-  const handleHandlePointerDown = (e: React.PointerEvent) => {
-    e.stopPropagation();
-    startXRef.current = e.clientX;
-    startTimeRef.current = Date.now();
-    setIsDragging(true);
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (startXRef.current === null) return;
-    const diff = e.clientX - startXRef.current;
-    if (position === 'right') {
-      setDragOffset(Math.max(0, Math.min(width, diff)));
-    } else {
-      setDragOffset(Math.min(0, Math.max(-width, diff)));
-    }
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (startXRef.current === null) return;
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {}
-    const elapsed = Date.now() - startTimeRef.current;
-    const absOffset = Math.abs(dragOffset);
-    // Require deliberate drag distance so it never dismisses accidentally
-    if (onDismiss && (absOffset > 70 || (absOffset > 35 && elapsed < 220))) {
-      onDismiss();
-    }
-    setDragOffset(0);
-    setIsDragging(false);
-    startXRef.current = null;
-  };
-
   useEffect(() => {
     if (defaultTab) {
       setActiveTab(defaultTab);
@@ -359,40 +317,17 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
   if (!layer) {
     return (
       <aside
-        style={{
-          width: `${width}px`,
-          transform: `translateX(${dragOffset}px)`,
-          transition: isDragging ? 'none' : 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-        }}
-        className={`bg-zinc-950 flex flex-col select-none shrink-0 overflow-y-auto custom-scrollbar relative z-20 group/inspector ${
-          position === 'right' ? 'border-l border-zinc-800/80' : 'border-r border-zinc-800/80'
+        aria-label="Inspector de composición"
+        style={{ width: `${width}px` }}
+        className={`bg-zinc-950 flex flex-col select-none shrink-0 overflow-y-auto custom-scrollbar relative z-20 ${
+          position === 'right' ? 'border-l border-zinc-800' : 'border-r border-zinc-800'
         }`}
       >
-        {/* Edge Drag Tab / Handle Strip (Only this tab triggers hiding/dragging) */}
-        {onDismiss && (
-          <div
-            onPointerDown={handleHandlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onClick={(e) => {
-              e.stopPropagation();
-              onDismiss?.();
-            }}
-            title={`Haz clic o arrastra desde esta pestaña hacia ${position === 'right' ? 'la derecha' : 'la izquierda'} para ocultar`}
-            className={`absolute top-1/2 -translate-y-1/2 ${
-              position === 'right' ? '-left-3' : '-right-3'
-            } w-3.5 h-14 z-30 flex items-center justify-center cursor-grab active:cursor-grabbing hover:bg-zinc-800/90 bg-zinc-900 border border-zinc-700/80 rounded-full transition-all shadow-md group/handle`}
-          >
-            <div className="w-1 h-8 rounded-full bg-zinc-500 group-hover/handle:bg-blue-400 group-hover/handle:w-1.5 transition-all shadow-sm" />
-          </div>
-        )}
-
         {/* Header: Composition Settings */}
-        <div className="p-3 border-b border-zinc-800/80 bg-zinc-900/50 flex items-center justify-between">
+        <div className="p-3 border-b border-zinc-800 bg-zinc-900/50 flex items-center justify-between">
           <div className="flex items-center gap-2 truncate">
-            <div className="w-5 h-5 rounded bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shrink-0 shadow-sm">
-              <Layers className="w-3 h-3" />
+            <div className="w-5 h-5 rounded bg-blue-600 flex items-center justify-center text-white shrink-0">
+              <Layers className="w-3 h-3" aria-hidden="true" />
             </div>
             <div className="truncate">
               <div className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">
@@ -400,6 +335,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
               </div>
               <input
                 type="text"
+                aria-label="Nombre de la composición"
                 value={composition.name}
                 onChange={(e) => onUpdateComposition({ name: e.target.value })}
                 className="bg-transparent text-xs font-bold text-zinc-100 focus:bg-zinc-900 px-1 py-0.5 rounded outline-none border border-transparent focus:border-blue-500 truncate w-full"
@@ -407,7 +343,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
             </div>
           </div>
 
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
+          <span className="text-[10px] font-mono tabular-nums px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
             {(composition.layers || []).length} {(composition.layers || []).length === 1 ? 'Capa' : 'Capas'}
           </span>
         </div>
@@ -418,10 +354,10 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-zinc-300">
               <span className="text-[11px] font-bold font-mono flex items-center gap-1.5">
-                <Maximize className="w-3.5 h-3.5 text-blue-400" />
+                <Maximize className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
                 Dimensiones del Lienzo
               </span>
-              <span className="text-[10px] font-mono text-blue-400 font-semibold">
+              <span className="text-[10px] font-mono tabular-nums text-blue-400 font-semibold">
                 {composition.width} × {composition.height}px
               </span>
             </div>
@@ -456,14 +392,15 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
                     composition.width === preset.w && composition.height === preset.h;
                   return (
                     <button
+                      type="button"
                       key={preset.label}
                       onClick={() =>
                         onUpdateComposition({ width: preset.w, height: preset.h })
                       }
-                      className={`text-[10px] px-2 py-1 rounded font-mono transition-all text-left cursor-pointer ${
+                      className={`text-[10px] px-2 py-1 rounded font-mono tabular-nums transition-colors text-left cursor-pointer ${
                         isCurrent
-                          ? 'bg-blue-600 text-white font-bold shadow-sm'
-                          : 'bg-zinc-900 hover:bg-zinc-850 text-zinc-300 border border-zinc-800/80 hover:border-zinc-700'
+                          ? 'bg-blue-600 text-white font-bold'
+                          : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-zinc-700'
                       }`}
                     >
                       {preset.w}×{preset.h}
@@ -505,20 +442,22 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
           <div className="pt-2 border-t border-zinc-800/80 space-y-2">
             {onOpenExportModal && (
               <button
+                type="button"
                 onClick={onOpenExportModal}
-                className="w-full py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center justify-center gap-2 shadow-sm text-xs transition-all cursor-pointer"
+                className="w-full py-2 px-3 rounded bg-blue-600 hover:bg-blue-500 text-white font-semibold flex items-center justify-center gap-2 text-xs transition-colors cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Exportar HTML5 Google Ads</span>
               </button>
             )}
 
             {onOpenCompSettings && (
               <button
+                type="button"
                 onClick={onOpenCompSettings}
-                className="w-full py-1.5 px-3 rounded bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-zinc-300 hover:text-white font-medium flex items-center justify-center gap-1.5 text-xs transition-all cursor-pointer"
+                className="w-full py-1.5 px-3 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white font-medium flex items-center justify-center gap-1.5 text-xs transition-colors cursor-pointer"
               >
-                <Settings className="w-3.5 h-3.5 text-zinc-400" />
+                <Settings className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                 <span>Configuración de Composición (Ctrl+K)</span>
               </button>
             )}
@@ -692,68 +631,50 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
 
   return (
     <aside
-      style={{
-        width: `${width}px`,
-        transform: `translateX(${dragOffset}px)`,
-        transition: isDragging ? 'none' : 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-      className={`bg-zinc-950 flex flex-col select-none shrink-0 overflow-y-auto custom-scrollbar relative z-20 group/inspector ${
-        position === 'right' ? 'border-l border-zinc-800/80' : 'border-r border-zinc-800/80'
+      aria-label="Inspector de propiedades de capa"
+      style={{ width: `${width}px` }}
+      className={`bg-zinc-950 flex flex-col select-none shrink-0 overflow-y-auto custom-scrollbar relative z-20 ${
+        position === 'right' ? 'border-l border-zinc-800' : 'border-r border-zinc-800'
       }`}
     >
-      {/* Edge Drag Tab / Handle Strip (Only this tab triggers hiding/dragging) */}
-      {onDismiss && (
-        <div
-          onPointerDown={handleHandlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onClick={(e) => {
-            e.stopPropagation();
-            onDismiss?.();
-          }}
-          title={`Haz clic o arrastra desde esta pestaña hacia ${position === 'right' ? 'la derecha' : 'la izquierda'} para ocultar`}
-          className={`absolute top-1/2 -translate-y-1/2 ${
-            position === 'right' ? '-left-3' : '-right-3'
-          } w-3.5 h-14 z-30 flex items-center justify-center cursor-grab active:cursor-grabbing hover:bg-zinc-800/90 bg-zinc-900 border border-zinc-700/80 rounded-full transition-all shadow-md group/handle`}
-        >
-          <div className="w-1 h-8 rounded-full bg-zinc-500 group-hover/handle:bg-blue-400 group-hover/handle:w-1.5 transition-all shadow-sm" />
-        </div>
-      )}
-
       {/* Layer Title & Actions */}
-      <div className="p-2.5 border-b border-zinc-800/80 flex items-center justify-between">
+      <div className="p-2.5 border-b border-zinc-800 flex items-center justify-between">
         <div className="flex items-center gap-2 truncate min-w-0">
           <div
             style={{ backgroundColor: layer.colorTag }}
-            className="w-2.5 h-2.5 rounded-full shrink-0"
+            className="w-2.5 h-2.5 rounded-xs shrink-0"
           />
           <input
             type="text"
+            aria-label="Nombre de la capa"
             value={layer.name}
             onChange={(e) => onUpdateLayer(layer.id, { name: e.target.value })}
             className="bg-transparent text-xs font-semibold text-zinc-100 focus:bg-zinc-900 px-1.5 py-0.5 rounded outline-none border border-transparent focus:border-blue-500 truncate"
           />
           {selectedLayersCount > 1 && (
-            <span className="text-[9px] bg-blue-900/60 border border-blue-700 text-blue-300 font-bold px-1.5 py-0.5 rounded-full shrink-0">
+            <span className="text-[10px] font-mono tabular-nums bg-blue-950/70 border border-blue-700/70 text-blue-300 font-semibold px-1.5 py-0.5 rounded shrink-0">
               +{selectedLayersCount - 1}
             </span>
           )}
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <button
+            type="button"
             onClick={() => onDuplicateLayer(layer.id)}
             title="Duplicar Capa (Ctrl+D)"
-            className="p-1 text-zinc-400 hover:text-zinc-100 rounded hover:bg-zinc-850 cursor-pointer"
+            aria-label="Duplicar capa"
+            className="p-1 text-zinc-400 hover:text-zinc-100 rounded hover:bg-zinc-800 transition-colors cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
           <button
+            type="button"
             onClick={() => onDeleteLayer(layer.id)}
             title="Eliminar Capa (Supr)"
-            className="p-1 text-zinc-400 hover:text-rose-400 rounded hover:bg-zinc-850 cursor-pointer"
+            aria-label="Eliminar capa"
+            className="p-1 text-zinc-400 hover:text-rose-400 rounded hover:bg-zinc-800 transition-colors cursor-pointer"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -1546,7 +1467,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
                               });
                             }}
                             title={`Anclar a ${item.id}`}
-                            className={`w-7 h-7 rounded text-xs font-mono font-bold flex items-center justify-center transition-all cursor-pointer ${
+                            className={`w-7 h-7 rounded text-xs font-mono font-bold flex items-center justify-center transition-colors cursor-pointer ${
                               isSelected
                                 ? 'bg-amber-500 text-black shadow-sm shadow-amber-500/50'
                                 : 'bg-zinc-850 text-zinc-400 hover:bg-zinc-800 hover:text-white'
@@ -1901,7 +1822,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
                             })
                           }
                           title={mode.desc}
-                          className={`py-1 text-[10px] font-semibold rounded border transition-all cursor-pointer text-center ${
+                          className={`py-1 text-[10px] font-semibold rounded border transition-colors cursor-pointer text-center ${
                             isActive
                               ? 'bg-blue-600 text-white border-blue-500 font-bold shadow-sm'
                               : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-200 hover:border-zinc-700'
@@ -2354,22 +2275,23 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
             <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <Zap className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
                   Biblioteca GSAP Motion
                 </span>
-                <span className="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-mono">
+                <span className="text-[10px] font-mono tabular-nums text-amber-300/90">
                   {MOTION_PRESETS.length} presets
                 </span>
               </div>
               <p className="text-[10px] text-zinc-400">
-                Aplica animaciones preconfiguradas con keyframes profesionales directamente en la línea de tiempo.
+                Aplica animaciones preconfiguradas con keyframes en la línea de tiempo.
               </p>
               {onOpenMotionPresets && (
                 <button
+                  type="button"
                   onClick={onOpenMotionPresets}
-                  className="w-full py-1.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white rounded text-xs font-semibold shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Zap className="w-3.5 h-3.5" aria-hidden="true" />
                   Explorar Biblioteca Completa
                 </button>
               )}
@@ -2550,7 +2472,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
                       onUpdateLayer(layer.id, updated);
                     }}
                     title={`Aplicar ${preset.name} (${preset.duration}s)\n${preset.description}`}
-                    className="p-2 bg-zinc-900 hover:bg-zinc-850 hover:border-amber-500/40 border border-zinc-800 rounded-lg text-left transition-all cursor-pointer group"
+                    className="p-2 bg-zinc-900 hover:bg-zinc-800 hover:border-amber-500/40 border border-zinc-800 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-1.5">
                       <span className="text-xs">{preset.icon}</span>

@@ -3,7 +3,7 @@ import {
   FileText,
   Edit,
   Layers,
-  Sparkles,
+  Star,
   Sliders,
   Eye,
   Settings,
@@ -556,7 +556,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
               className={menuItemClass}
             >
               <span className="flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-purple-400" /> Estrella
+                <Star className="w-3.5 h-3.5 text-purple-400" /> Estrella
               </span>
               <span className={shortcutBadge}>S</span>
             </button>
@@ -630,7 +630,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
               className={menuItemClass}
             >
               <span className="flex items-center gap-2 text-indigo-300">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Presets de Animación GSAP...
+                <Zap className="w-3.5 h-3.5 text-indigo-400" /> Presets de Animación GSAP...
               </span>
               <span className={shortcutBadge}>P</span>
             </button>
@@ -687,7 +687,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
               className={`${menuItemClass} ${!selectedLayerId ? 'opacity-40 pointer-events-none' : ''}`}
             >
               <span className="flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-pink-400" /> Resplandor Neón (Glow)
+                <Zap className="w-3.5 h-3.5 text-pink-400" /> Resplandor Neón (Glow)
               </span>
             </button>
           </div>
@@ -897,7 +897,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                 className={menuItemClass}
               >
                 <span className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" /> Tour Interactivo
+                  <Compass className="w-3.5 h-3.5 text-emerald-400" /> Tour Interactivo
                 </span>
               </button>
             )}
@@ -907,7 +907,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
             <div className="px-3 py-2 text-[11px] text-zinc-400 bg-zinc-950/40">
               <div className="font-semibold text-zinc-200">VectorMotion Studio</div>
               <div className="text-[10px] text-zinc-500 mt-0.5">
-                HTML5 Motion Design &amp; Banner Suite v3.0
+                Suite de Animación Vectorial HTML5
               </div>
             </div>
           </div>

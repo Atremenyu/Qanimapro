@@ -33,7 +33,6 @@ import {
   Maximize2,
   Minimize2,
   ChevronLeft,
-  Sparkles,
   Clock,
 } from 'lucide-react';
 import { TimelineToolbar } from './timeline/TimelineToolbar';
@@ -115,42 +114,6 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
   const [isBoxSelecting, setIsBoxSelecting] = useState<boolean>(false);
   const [boxStart, setBoxStart] = useState<{ x: number; y: number } | null>(null);
   const [boxCurrent, setBoxCurrent] = useState<{ x: number; y: number } | null>(null);
-
-  // Swipe / Drag down to Dismiss State (Only active from the top tab/handle strip)
-  const [dragOffsetY, setDragOffsetY] = useState(0);
-  const [isDraggingY, setIsDraggingY] = useState(false);
-  const startYRef = useRef<number | null>(null);
-  const startTimeRef = useRef<number>(0);
-
-  const handleHandlePointerDownY = (e: React.PointerEvent) => {
-    e.stopPropagation();
-    startYRef.current = e.clientY;
-    startTimeRef.current = Date.now();
-    setIsDraggingY(true);
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-  };
-
-  const handlePointerMoveY = (e: React.PointerEvent) => {
-    if (startYRef.current === null) return;
-    const diff = e.clientY - startYRef.current;
-    // Only drag downwards (positive)
-    setDragOffsetY(Math.max(0, Math.min(220, diff)));
-  };
-
-  const handlePointerUpY = (e: React.PointerEvent) => {
-    if (startYRef.current === null) return;
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {}
-    const elapsed = Date.now() - startTimeRef.current;
-    // Require deliberate drag distance so it never dismisses accidentally
-    if (onDismiss && (dragOffsetY > 70 || (dragOffsetY > 35 && elapsed < 220))) {
-      onDismiss();
-    }
-    setDragOffsetY(0);
-    setIsDraggingY(false);
-    startYRef.current = null;
-  };
 
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
   const [draggedLayerIndex, setDraggedLayerIndex] = useState<number | null>(null);
@@ -1065,29 +1028,9 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
 
   return (
     <div
-      style={{
-        transform: `translateY(${dragOffsetY}px)`,
-        transition: isDraggingY ? 'none' : 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-      className="h-72 bg-zinc-950 border-t border-zinc-800/90 flex flex-col select-none z-20 shrink-0 relative group/timeline"
+      aria-label="Línea de tiempo"
+      className="h-72 bg-zinc-950 border-t border-zinc-800 flex flex-col select-none z-20 shrink-0 relative"
     >
-      {/* Top Edge Drag Tab / Handle Strip (Only this tab triggers hiding/dragging) */}
-      {onDismiss && (
-        <div
-          onPointerDown={handleHandlePointerDownY}
-          onPointerMove={handlePointerMoveY}
-          onPointerUp={handlePointerUpY}
-          onPointerCancel={handlePointerUpY}
-          onClick={(e) => {
-            e.stopPropagation();
-            onDismiss?.();
-          }}
-          title="Haz clic o arrastra desde esta pestaña hacia abajo para ocultar la línea de tiempo"
-          className="absolute -top-3 left-1/2 -translate-x-1/2 h-4 px-6 z-30 flex items-center justify-center cursor-grab active:cursor-grabbing hover:bg-zinc-800/90 bg-zinc-900 border border-zinc-700/80 rounded-t-md transition-all shadow-md group/tab"
-        >
-          <div className="w-10 h-1 rounded-full bg-zinc-500 group-hover/tab:bg-blue-400 group-hover/tab:h-1.5 transition-all shadow-sm" />
-        </div>
-      )}
 
       {/* MODULAR TRANSPORT TOOLBAR */}
       <TimelineToolbar
@@ -1122,9 +1065,10 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
           <div className="h-7 bg-zinc-900/90 border-b border-zinc-800 px-2 flex items-center justify-between text-[10px] font-semibold text-zinc-400 uppercase tracking-wider shrink-0 select-none">
             <div className="flex items-center gap-1.5">
               <span>Capas</span>
-              <span className="text-[9px] text-zinc-500 font-mono">({composition.layers.length})</span>
+              <span className="text-[9px] text-zinc-500 font-mono tabular-nums">({composition.layers.length})</span>
               {composition.layers.length > 0 && (
                 <button
+                  type="button"
                   onClick={() => {
                     const anyExpanded = composition.layers.some((l) => l.expandedInTimeline);
                     composition.layers.forEach((l) => {
@@ -1136,12 +1080,17 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
                       ? 'Colapsar todas las capas'
                       : 'Expandir todas las capas'
                   }
+                  aria-label={
+                    composition.layers.some((l) => l.expandedInTimeline)
+                      ? 'Colapsar todas las capas'
+                      : 'Expandir todas las capas'
+                  }
                   className="p-0.5 text-zinc-500 hover:text-zinc-200 rounded hover:bg-zinc-800 transition-colors cursor-pointer ml-0.5"
                 >
                   {composition.layers.some((l) => l.expandedInTimeline) ? (
-                    <ChevronsDown className="w-3 h-3" />
+                    <ChevronsDown className="w-3 h-3" aria-hidden="true" />
                   ) : (
-                    <ChevronsUp className="w-3 h-3" />
+                    <ChevronsUp className="w-3 h-3" aria-hidden="true" />
                   )}
                 </button>
               )}
@@ -1151,18 +1100,22 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
             {selectedLayerIds.length > 0 && onReorderLayerDirection && (
               <div className="flex items-center gap-0.5 bg-zinc-950/80 border border-zinc-800 rounded px-1 py-0.5">
                 <button
+                  type="button"
                   onClick={() => onReorderLayerDirection(selectedLayerIds[0], 'forward')}
                   title="Subir Capa (Ctrl+] o Alt+↑)"
+                  aria-label="Subir capa"
                   className="p-0.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded transition-colors cursor-pointer"
                 >
-                  <ChevronUp className="w-3 h-3" />
+                  <ChevronUp className="w-3 h-3" aria-hidden="true" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => onReorderLayerDirection(selectedLayerIds[0], 'backward')}
                   title="Bajar Capa (Ctrl+[ o Alt+↓)"
+                  aria-label="Bajar capa"
                   className="p-0.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded transition-colors cursor-pointer"
                 >
-                  <ChevronDown className="w-3 h-3" />
+                  <ChevronDown className="w-3 h-3" aria-hidden="true" />
                 </button>
               </div>
             )}
@@ -1230,7 +1183,7 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
                       setDraggedLayerIndex(null);
                       setDragOverLayerIndex(null);
                     }}
-                    className={`border-b border-zinc-900/80 transition-all ${
+                    className={`border-b border-zinc-900/80 transition-opacity ${
                       isBeingDragged ? 'opacity-40 bg-zinc-900' : ''
                     } ${
                       isDragOver ? 'ring-2 ring-blue-500 ring-inset bg-blue-950/20' : ''

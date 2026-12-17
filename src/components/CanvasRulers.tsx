@@ -188,13 +188,16 @@ export const CanvasRulers: React.FC<CanvasRulersProps> = ({
   return (
     <div className="absolute inset-0 pointer-events-none select-none z-10 overflow-hidden font-mono">
       {/* --- TOP-LEFT CORNER JUNCTION BLOCK --- */}
-      <div
+      <button
+        type="button"
         className="absolute top-0 left-0 w-6 h-6 bg-zinc-900 border-r border-b border-zinc-750 flex items-center justify-center cursor-pointer pointer-events-auto hover:bg-zinc-800 transition-colors z-20 text-zinc-400 hover:text-zinc-200"
         title="Opciones de Reglas y Guías (Clic para menú)"
+        aria-label="Opciones de reglas y guías"
+        aria-expanded={isCornerMenuOpen}
         onClick={() => setIsCornerMenuOpen((prev) => !prev)}
       >
         <span className="text-[9px] font-bold tracking-tighter">px</span>
-      </div>
+      </button>
 
       {/* Corner Quick Menu */}
       {isCornerMenuOpen && (
@@ -303,7 +306,7 @@ export const CanvasRulers: React.FC<CanvasRulersProps> = ({
         {/* Selected Layer Bounding Span on Horizontal Ruler */}
         {selectedBounds && (
           <div
-            className="absolute bottom-0 h-1 bg-blue-500/80 rounded-t-sm pointer-events-none transition-all duration-75"
+            className="absolute bottom-0 h-1 bg-blue-500/80 rounded-t-sm pointer-events-none transition-opacity duration-75"
             style={{
               left: `${originX + selectedBounds.minX * zoom - RULER_THICKNESS}px`,
               width: `${Math.max(2, (selectedBounds.maxX - selectedBounds.minX) * zoom)}px`,
@@ -394,7 +397,7 @@ export const CanvasRulers: React.FC<CanvasRulersProps> = ({
         {/* Selected Layer Bounding Span on Vertical Ruler */}
         {selectedBounds && (
           <div
-            className="absolute right-0 w-1 bg-blue-500/80 rounded-l-sm pointer-events-none transition-all duration-75"
+            className="absolute right-0 w-1 bg-blue-500/80 rounded-l-sm pointer-events-none transition-opacity duration-75"
             style={{
               top: `${originY + selectedBounds.minY * zoom - RULER_THICKNESS}px`,
               height: `${Math.max(2, (selectedBounds.maxY - selectedBounds.minY) * zoom)}px`,

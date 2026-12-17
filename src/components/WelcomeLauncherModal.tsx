@@ -81,11 +81,8 @@ export const WelcomeLauncherModal: React.FC<WelcomeLauncherModalProps> = ({
               <Film className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-zinc-100 flex items-center gap-2">
+              <h1 className="text-base font-bold text-zinc-100">
                 Bienvenido al Estudio
-                <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/30">
-                  v2.0
-                </span>
               </h1>
               <p className="text-xs text-zinc-400">
                 Selecciona cómo deseas comenzar tu sesión de diseño y animación vectorial
@@ -103,76 +100,79 @@ export const WelcomeLauncherModal: React.FC<WelcomeLauncherModalProps> = ({
             </span>
 
             {/* Action Card: Templates */}
-            <div
+            <button
+              type="button"
               onClick={() => {
                 onClose();
                 onOpenPresetModal();
               }}
-              className="group p-3.5 rounded-xl bg-zinc-900/70 hover:bg-indigo-950/30 border border-zinc-800 hover:border-indigo-500/60 cursor-pointer transition-all flex items-start gap-3"
+              className="w-full text-left group p-3.5 rounded-xl bg-zinc-900/70 hover:bg-indigo-950/30 border border-zinc-800 hover:border-indigo-500/60 cursor-pointer transition-colors flex items-start gap-3"
             >
-              <div className="w-9 h-9 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Layers className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                <Layers className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-zinc-200 group-hover:text-indigo-300">
                     Usar un Template / Plantilla
                   </h3>
-                  <ChevronRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-indigo-400" />
+                  <ChevronRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-indigo-400" aria-hidden="true" />
                 </div>
                 <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
                   Animaciones completas prediseñadas: HUDs, banners Google Ads, micro-loaders y logotipos.
                 </p>
               </div>
-            </div>
+            </button>
 
             {/* Action Card: PSD Import */}
-            <div
+            <button
+              type="button"
               onClick={() => {
                 onClose();
                 onOpenPsdModal();
               }}
-              className="group p-3.5 rounded-xl bg-zinc-900/70 hover:bg-blue-950/30 border border-zinc-800 hover:border-blue-500/60 cursor-pointer transition-all flex items-start gap-3"
+              className="w-full text-left group p-3.5 rounded-xl bg-zinc-900/70 hover:bg-blue-950/30 border border-zinc-800 hover:border-blue-500/60 cursor-pointer transition-colors flex items-start gap-3"
             >
-              <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Layout className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                <Layout className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-zinc-200 group-hover:text-blue-300">
                     Importar desde Photoshop (PSD)
                   </h3>
-                  <ChevronRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-400" />
+                  <ChevronRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-400" aria-hidden="true" />
                 </div>
                 <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
                   Convierte automáticamente las capas, textos y formas vectoriales de un archivo .psd.
                 </p>
               </div>
-            </div>
+            </button>
 
             {/* Action Card: Open JSON Project */}
-            <div
+            <button
+              type="button"
               onClick={() => {
                 onClose();
                 onOpenProjectJson();
               }}
-              className="group p-3.5 rounded-xl bg-zinc-900/70 hover:bg-emerald-950/30 border border-zinc-800 hover:border-emerald-500/60 cursor-pointer transition-all flex items-start gap-3"
+              className="w-full text-left group p-3.5 rounded-xl bg-zinc-900/70 hover:bg-emerald-950/30 border border-zinc-800 hover:border-emerald-500/60 cursor-pointer transition-colors flex items-start gap-3"
             >
-              <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Upload className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <Upload className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-zinc-200 group-hover:text-emerald-300">
                     Abrir Proyecto Guardado
                   </h3>
-                  <ChevronRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-400" />
+                  <ChevronRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-400" aria-hidden="true" />
                 </div>
                 <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
                   Cargar archivo de proyecto .vectormotion.json guardado previamente.
                 </p>
               </div>
-            </div>
+            </button>
           </div>
 
           {/* Right Column: Custom New Blank Canvas Configurator */}
@@ -212,15 +212,15 @@ export const WelcomeLauncherModal: React.FC<WelcomeLauncherModalProps> = ({
                           setWidth(p.w);
                           setHeight(p.h);
                         }}
-                        className={`p-2 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-2 ${
+                        className={`p-2 rounded-lg border text-left transition-colors cursor-pointer flex items-center gap-2 ${
                           isSelected
                             ? 'bg-blue-600/20 border-blue-500 text-blue-300 ring-1 ring-blue-500/50'
                             : 'bg-zinc-900/60 border-zinc-800 text-zinc-300 hover:border-zinc-700'
                         }`}
                       >
-                        <Icon className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                        <Icon className="w-3.5 h-3.5 shrink-0 opacity-70" aria-hidden="true" />
                         <div className="min-w-0">
-                          <div className="text-[11px] font-bold truncate">{p.label}</div>
+                          <div className="text-[11px] font-bold font-mono tabular-nums truncate">{p.label}</div>
                           <div className="text-[9px] text-zinc-500 truncate">{p.sub}</div>
                         </div>
                       </button>
@@ -299,9 +299,9 @@ export const WelcomeLauncherModal: React.FC<WelcomeLauncherModalProps> = ({
             <div className="pt-3 border-t border-zinc-850 flex items-center justify-end gap-2">
               <button
                 type="submit"
-                className="w-full sm:w-auto px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Crear Lienzo en Blanco</span>
               </button>
             </div>

@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   BookOpen,
-  Sparkles,
   Diamond,
   MousePointer,
   Move,
@@ -141,7 +140,7 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
   }
 
   const sectionsList: { id: GuideSectionId; label: string; icon: React.ReactNode; category: string }[] = [
-    { id: 'overview', label: 'Bienvenido y Flujo de Trabajo', icon: <Sparkles className="w-4 h-4 text-blue-400" />, category: 'Inicio' },
+    { id: 'overview', label: 'Bienvenido y Flujo de Trabajo', icon: <Compass className="w-4 h-4 text-blue-400" />, category: 'Inicio' },
     { id: 'keyframes', label: 'Keyframes y Línea de Tiempo', icon: <Diamond className="w-4 h-4 text-amber-400" />, category: 'Animación' },
     { id: 'curves_easing', label: 'Editor de Curvas y Aceleración', icon: <TrendingUp className="w-4 h-4 text-purple-400" />, category: 'Animación' },
     { id: 'presets_motion', label: 'Presets de Movimiento GSAP', icon: <Zap className="w-4 h-4 text-emerald-400" />, category: 'Animación' },
@@ -166,18 +165,15 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
         {/* HEADER */}
         <div className="h-14 px-6 border-b border-zinc-850 flex items-center justify-between bg-zinc-900/60 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/20">
+            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm">
               <BookOpen className="w-4 h-4 text-white" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-white">
                 Centro de Aprendizaje y Guías Interactivas
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-mono font-medium border border-blue-500/30">
-                  VectorMotion Academy
-                </span>
               </h2>
               <p className="text-[11px] text-zinc-400">
-                Domina todos los aspectos de animación HTML5, vectores, keyframes y curvas como un profesional.
+                Domina los flujos de animación HTML5, vectores, keyframes y curvas.
               </p>
             </div>
           </div>
@@ -185,19 +181,22 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
           <div className="flex items-center gap-2">
             {onStartInteractiveTour && (
               <button
+                type="button"
                 onClick={() => {
                   onClose();
                   onStartInteractiveTour();
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-700/60 text-indigo-300 hover:text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-850 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
               >
-                <Compass className="w-3.5 h-3.5 text-indigo-400" />
+                <Compass className="w-3.5 h-3.5 text-blue-400" />
                 <span>Iniciar Tour Guiado en Vivo</span>
               </button>
             )}
             <button
+              type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+              aria-label="Cerrar centro de aprendizaje"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -217,8 +216,9 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
               return (
                 <button
                   key={sec.id}
+                  type="button"
                   onClick={() => setActiveSection(sec.id)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-colors text-left cursor-pointer ${
                     isActive
                       ? 'bg-blue-600/15 border border-blue-500/40 text-blue-200 font-semibold shadow-xs'
                       : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900 border border-transparent'
@@ -316,22 +316,23 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
 
                 {/* Quick Interactive Tour Banner */}
                 {onStartInteractiveTour && (
-                  <div className="p-4 rounded-xl bg-gradient-to-r from-blue-950/40 via-indigo-950/40 to-purple-950/40 border border-blue-800/40 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-zinc-900 border border-blue-800/40 flex items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="text-xs font-bold text-white flex items-center gap-1.5">
                         <Compass className="w-4 h-4 text-blue-400" />
                         ¿Prefieres un recorrido interactivo paso a paso por la interfaz?
                       </div>
                       <p className="text-[11px] text-zinc-300">
-                        Te guiaremos por las 5 zonas principales de la aplicación para que aprendas en menos de 2 minutos.
+                        Te guiaremos por las 5 zonas principales de la aplicación en menos de 2 minutos.
                       </p>
                     </div>
                     <button
+                      type="button"
                       onClick={() => {
                         onClose();
                         onStartInteractiveTour();
                       }}
-                      className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-600/30 shrink-0 transition-all cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm shrink-0 transition-colors cursor-pointer"
                     >
                       Empezar Tour
                     </button>
@@ -362,13 +363,14 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
                 <div className="p-4 rounded-xl bg-zinc-900 border border-zinc-800 space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <Activity className="w-3.5 h-3.5 text-amber-400" />
                       Simulador Interactivo de Keyframes en Vivo
                     </span>
                     <div className="flex items-center gap-2">
                       <button
+                        type="button"
                         onClick={() => setSimIsPlaying(!simIsPlaying)}
-                        className={`flex items-center gap-1 px-3 py-1 rounded text-xs font-bold transition-all ${
+                        className={`flex items-center gap-1 px-3 py-1 rounded text-xs font-bold transition-colors cursor-pointer ${
                           simIsPlaying ? 'bg-amber-600 text-white' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200'
                         }`}
                       >
@@ -376,11 +378,13 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
                         <span>{simIsPlaying ? 'Pausar' : 'Reproducir'}</span>
                       </button>
                       <button
+                        type="button"
                         onClick={() => {
                           setSimIsPlaying(false);
                           setSimTime(0);
                         }}
-                        className="p-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white"
+                        aria-label="Reiniciar simulador"
+                        className="p-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white cursor-pointer"
                         title="Reiniciar"
                       >
                         <RefreshCw className="w-3 h-3" />
@@ -392,7 +396,7 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
                   <div className="h-28 bg-zinc-950 border border-zinc-850 rounded-lg relative overflow-hidden flex items-center px-4">
                     {/* Visual object moving */}
                     <div
-                      className="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 border border-blue-400 shadow-lg flex items-center justify-center absolute transition-none"
+                      className="w-12 h-12 rounded-xl bg-blue-600 border border-blue-400 shadow-md flex items-center justify-center absolute transition-none"
                       style={{
                         transform: `translateX(${currentSimX}px) rotate(${currentSimRot}deg) scale(${currentSimScale})`,
                         opacity: currentSimOpacity / 100,
@@ -401,7 +405,7 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
                       <Diamond className="w-5 h-5 text-white" />
                     </div>
 
-                    <div className="absolute bottom-2 right-3 font-mono text-[10px] text-zinc-500">
+                    <div className="absolute bottom-2 right-3 font-mono tabular-nums text-[10px] text-zinc-500">
                       Posición: {Math.round(currentSimX)}px | Rot: {Math.round(currentSimRot)}° | Escala: {currentSimScale.toFixed(2)}x
                     </div>
                   </div>
@@ -530,7 +534,7 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
                 <div className="p-4 rounded-xl bg-zinc-900 border border-zinc-800 space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                      <Layers className="w-3.5 h-3.5 text-blue-400" />
                       Laboratorio Interactivo de Geometría Vectorial
                     </span>
                     <span className="text-[10px] font-mono text-zinc-400">SVG Paramétrico en tiempo real</span>
@@ -743,8 +747,9 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
                         />
                       </div>
 
-                      <div className="p-2 rounded bg-pink-950/30 border border-pink-900/40 text-[11px] text-pink-200">
-                        💡 <strong>Cómo animarlo:</strong> En 0.0s coloca Start=0, End=0. En 2.0s coloca End=100. ¡El trazo se dibujará solo!
+                      <div className="p-2 rounded bg-pink-950/30 border border-pink-900/40 text-[11px] text-pink-200 flex items-start gap-1.5">
+                        <Info className="w-3.5 h-3.5 text-pink-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span><strong>Cómo animarlo:</strong> En 0.0s coloca Start=0, End=0. En 2.0s coloca End=100. El trazo se dibujará de forma progresiva.</span>
                       </div>
                     </div>
                   </div>
@@ -885,16 +890,17 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
                 {/* Easing Comparison Grid */}
                 <div className="grid grid-cols-3 gap-3 text-xs">
                   {[
-                    { name: 'easeInOut', desc: 'Comienza lento, acelera en el centro y frena suavemente.', icon: '〰️' },
-                    { name: 'easeOut', desc: 'Entrada rápida con frenado elástico natural.', icon: '📉' },
-                    { name: 'bounce', desc: 'Efecto de rebote físico como una pelota cayendo.', icon: '🏀' },
-                    { name: 'elastic', desc: 'Efecto de resorte elástico con oscilación inercial.', icon: '🎯' },
-                    { name: 'back', desc: 'Anticipación y sobreimpulso más allá del destino.', icon: '🏹' },
-                    { name: 'linear', desc: 'Velocidad constante mecánica sin aceleración.', icon: '📏' },
+                    { name: 'easeInOut', desc: 'Comienza lento, acelera en el centro y frena suavemente.' },
+                    { name: 'easeOut', desc: 'Entrada rápida con frenado elástico natural.' },
+                    { name: 'bounce', desc: 'Efecto de rebote físico con desaceleración progresiva.' },
+                    { name: 'elastic', desc: 'Efecto de resorte elástico con oscilación inercial.' },
+                    { name: 'back', desc: 'Anticipación y sobreimpulso más allá del destino.' },
+                    { name: 'linear', desc: 'Velocidad constante mecánica sin aceleración.' },
                   ].map((ease) => (
                     <div key={ease.name} className="p-3 rounded-lg bg-zinc-900/70 border border-zinc-800 space-y-1">
-                      <div className="font-bold text-purple-300 font-mono text-[11px]">
-                        {ease.icon} {ease.name}
+                      <div className="font-bold text-blue-300 font-mono text-[11px] flex items-center gap-1.5">
+                        <TrendingUp className="w-3 h-3 text-blue-400 shrink-0" aria-hidden="true" />
+                        <span>{ease.name}</span>
                       </div>
                       <p className="text-[10px] text-zinc-400 leading-relaxed">{ease.desc}</p>
                     </div>
@@ -902,9 +908,9 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
                 </div>
 
                 {/* Graph Editor instruction */}
-                <div className="p-4 rounded-xl bg-purple-950/20 border border-purple-800/40 space-y-2">
-                  <div className="text-xs font-bold text-purple-300 flex items-center gap-1.5">
-                    <Activity className="w-4 h-4 text-purple-400" />
+                <div className="p-4 rounded-xl bg-zinc-900 border border-blue-800/40 space-y-2">
+                  <div className="text-xs font-bold text-blue-300 flex items-center gap-1.5">
+                    <Activity className="w-4 h-4 text-blue-400" />
                     Cómo abrir y usar el Graph Editor
                   </div>
                   <ol className="list-decimal pl-4 text-xs text-zinc-300 space-y-1.5">
@@ -945,11 +951,12 @@ export const LearningGuideModal: React.FC<LearningGuideModalProps> = ({
 
                 {onOpenPresets && (
                   <button
+                    type="button"
                     onClick={() => {
                       onClose();
                       onOpenPresets();
                     }}
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-md shadow-emerald-600/30 transition-all cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-colors cursor-pointer"
                   >
                     Explorar Biblioteca de Plantillas y Presets
                   </button>

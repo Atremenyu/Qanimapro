@@ -16,7 +16,7 @@ import {
   Check,
   X,
   CornerDownLeft,
-  Sparkles,
+  Zap,
   HelpCircle,
   Copy,
   Trash2,
@@ -2233,7 +2233,7 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
                       className="shadow"
                     />
 
-                    {/* Pulse ring on first node when hover to close */}
+                    {/* Highlight ring on first node when hover to close */}
                     {isFirst && isHoveringFirstPenNode && (
                       <circle
                         cx={node.x}
@@ -2242,7 +2242,6 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
                         fill="none"
                         stroke="#10b981"
                         strokeWidth={2}
-                        className="animate-ping"
                       />
                     )}
                   </g>
@@ -2896,57 +2895,40 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
 
       {/* --- FLOATING PEN TOOL STATUS & FINISH BAR --- */}
       {activeTool === 'pen' && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2.5 bg-zinc-900 border border-sky-500/50 px-3.5 py-1.5 rounded-lg text-xs text-zinc-200 shadow-xl z-30 select-none animate-in fade-in slide-in-from-top-2 duration-150">
-          <div className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2.5 bg-zinc-900 border border-sky-500/50 px-3.5 py-1.5 rounded-lg text-xs text-zinc-200 shadow-xl z-30 select-none">
+          <div className="w-2 h-2 rounded-full bg-sky-400" aria-hidden="true" />
           <span className="font-semibold text-sky-400">Pluma Vectorial:</span>
           <span className="text-zinc-400 text-[11px]">
             {penNodes.length === 0
               ? 'Haz clic para colocar el primer punto'
-              : `${penNodes.length} puntos • Arrastra para curvar • Clic en nodo 1 para cerrar`}
+              : `${penNodes.length} puntos · Arrastra para curvar · Clic en nodo 1 para cerrar`}
           </span>
 
           {penNodes.length >= 2 && (
             <button
+              type="button"
               onClick={() => finishPenPath(false)}
-              className="ml-2 px-2.5 py-0.5 bg-sky-600 hover:bg-sky-500 text-white rounded-md text-[11px] font-bold flex items-center gap-1 shadow-sm cursor-pointer transition-colors"
+              className="ml-2 px-2.5 py-0.5 bg-sky-600 hover:bg-sky-500 text-white rounded text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
             >
-              <Check className="w-3 h-3" />
+              <Check className="w-3 h-3" aria-hidden="true" />
               <span>Finalizar</span>
             </button>
           )}
 
           <button
+            type="button"
             onClick={() => {
               setPenNodes([]);
               if (onSelectTool) onSelectTool('select');
             }}
             title="Cancelar trazo (Esc)"
-            className="p-1 text-zinc-400 hover:text-white rounded-md cursor-pointer transition-colors"
+            aria-label="Cancelar trazo"
+            className="p-1 text-zinc-400 hover:text-white rounded cursor-pointer transition-colors"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       )}
-
-      {/* Floating Minimalist Info Pill */}
-      <div className="absolute bottom-3 left-3 flex items-center gap-2 bg-zinc-900 border border-zinc-750 px-2.5 py-1 rounded-md text-[11px] font-mono text-zinc-300 shadow-lg pointer-events-none select-none">
-        <span className="text-zinc-200 font-semibold">{composition.width}×{composition.height}px</span>
-        <span className="text-zinc-500">|</span>
-        <span className="text-zinc-350">{composition.fps} FPS</span>
-        <span className="text-zinc-500">|</span>
-        <span className="text-blue-400">{Math.round(viewportState.zoom * 100)}%</span>
-        {selectedLayerIds.length > 1 ? (
-          <>
-            <span className="text-zinc-500">|</span>
-            <span className="text-amber-400 font-medium">{selectedLayerIds.length} capas</span>
-          </>
-        ) : selectedLayer ? (
-          <>
-            <span className="text-zinc-500">|</span>
-            <span className="text-zinc-350 truncate max-w-[120px]">{selectedLayer.name}</span>
-          </>
-        ) : null}
-      </div>
 
       {/* --- CANVAS RIGHT-CLICK CONTEXT MENU --- */}
       {canvasContextMenu && (
@@ -3029,7 +3011,7 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
                       }}
                       className="w-full px-2 py-1 hover:bg-zinc-800 hover:text-amber-300 rounded flex items-center gap-2 transition-colors cursor-pointer text-left"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <Zap className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
                       <span>Presets GSAP & Físicas...</span>
                     </button>
                   )}
@@ -3327,7 +3309,7 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
               draggingGuide.isDeleteHover
                 ? 'bg-red-950/95 text-red-200 border-red-500/80'
                 : draggingGuide.isSnapped
-                ? 'bg-pink-950/95 text-pink-200 border-pink-500/80 animate-pulse'
+                ? 'bg-pink-950/95 text-pink-200 border-pink-500/80'
                 : 'bg-zinc-900/95 text-cyan-200 border-cyan-500/60'
             }`}
           >

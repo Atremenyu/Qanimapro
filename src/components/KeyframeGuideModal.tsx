@@ -10,7 +10,6 @@ import {
   Play,
   Zap,
   CheckCircle2,
-  Sparkles,
   Keyboard,
   Clock,
   HelpCircle,
@@ -146,24 +145,23 @@ export const KeyframeGuideModal: React.FC<KeyframeGuideModalProps> = ({
         {/* Header */}
         <div className="px-5 py-4 border-b border-zinc-800/80 bg-zinc-900/60 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-600/30">
+            <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
-                <span>Guía: Cómo Colocar y Usar Keyframes</span>
-                <span className="text-[10px] bg-blue-500/20 text-blue-300 font-mono px-2 py-0.5 rounded-full border border-blue-500/30">
-                  Estilo Google Web Designer
-                </span>
+              <h2 className="text-sm font-bold text-zinc-100">
+                Guía: Cómo Colocar y Usar Keyframes
               </h2>
               <p className="text-[11px] text-zinc-400">
-                Aprende las 4 formas más rápidas y cómodas de animar cualquier objeto
+                Aprende las 4 formas más rápidas de animar cualquier objeto en la línea de tiempo
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar guía de keyframes"
+            className="p-1 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -174,10 +172,11 @@ export const KeyframeGuideModal: React.FC<KeyframeGuideModalProps> = ({
           {steps.map((s) => (
             <button
               key={s.step}
+              type="button"
               onClick={() => setActiveStep(s.step)}
-              className={`py-2 px-2.5 rounded-lg text-center transition-all flex flex-col items-center gap-1 ${
+              className={`py-2 px-2.5 rounded-lg text-center transition-colors flex flex-col items-center gap-1 cursor-pointer ${
                 activeStep === s.step
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30 font-bold'
+                  ? 'bg-blue-600 text-white shadow-sm font-bold'
                   : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
               }`}
             >
@@ -220,20 +219,21 @@ export const KeyframeGuideModal: React.FC<KeyframeGuideModalProps> = ({
             ))}
 
           {/* Interactive Quick Try Box */}
-          <div className="p-4 rounded-xl bg-gradient-to-r from-blue-950/40 via-indigo-950/30 to-purple-950/40 border border-blue-800/40 flex items-center justify-between">
+          <div className="p-4 rounded-xl bg-zinc-900 border border-blue-800/40 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+              <Diamond className="w-4 h-4 text-amber-400 shrink-0" />
               <div className="text-xs text-zinc-200">
-                <strong className="text-white">Consejo Pro:</strong> Haz doble clic en la pista de cualquier capa o presiona <code className="bg-zinc-900 px-1 py-0.5 rounded text-amber-300 font-mono font-bold">F6</code> para probarlo ahora mismo.
+                <strong className="text-white">Consejo:</strong> Haz doble clic en la pista de cualquier capa o presiona <code className="bg-zinc-950 px-1 py-0.5 rounded text-amber-300 font-mono font-bold">F6</code> para insertarlo al instante.
               </div>
             </div>
             {onOpenPresets && (
               <button
+                type="button"
                 onClick={() => {
                   onClose();
                   onOpenPresets();
                 }}
-                className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold shrink-0 transition-colors flex items-center gap-1.5 cursor-pointer shadow"
+                className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold shrink-0 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <Zap className="w-3.5 h-3.5 fill-current" />
                 <span>Ver Presets</span>

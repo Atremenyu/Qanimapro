@@ -11,7 +11,7 @@ import {
   PenTool,
   Image as ImageIcon,
   Sliders,
-  Sparkles,
+  Activity,
   Download,
   Upload,
   AlignLeft,
@@ -19,16 +19,11 @@ import {
   AlignRight,
   AlignJustify,
   Maximize,
-  RotateCw,
   Repeat,
   Flame,
   Zap,
   Layers,
   Settings,
-  HelpCircle,
-  X,
-  Keyboard,
-  Share2,
 } from 'lucide-react';
 import { VectorLayer, EasingType, ToolType } from '../types';
 import { FigmaAlignAction } from '../utils/figmaTools';
@@ -108,8 +103,8 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     { id: 'fx_trim', title: 'Agregar Modificador Trim Paths (Trazo)', category: 'Animación y Efectos', icon: Zap, action: () => onApplyEffect('trim') },
     { id: 'fx_repeater', title: 'Agregar Modificador Repetidor Radial', category: 'Animación y Efectos', icon: Repeat, action: () => onApplyEffect('repeater') },
     { id: 'fx_wiggle', title: 'Agregar Modificador Wiggle / Temblor', category: 'Animación y Efectos', icon: Flame, action: () => onApplyEffect('wiggle') },
-    { id: 'fx_glow', title: 'Agregar Modificador Resplandor Neón', category: 'Animación y Efectos', icon: Sparkles, action: () => onApplyEffect('glow') },
-    { id: 'ease_inout', title: 'Aplicar Suavizado Ease In-Out', category: 'Animación y Efectos', shortcut: 'F9', icon: Sparkles, action: () => onApplyEasing('easeInOut') },
+    { id: 'fx_glow', title: 'Agregar Modificador Resplandor Neón', category: 'Animación y Efectos', icon: Zap, action: () => onApplyEffect('glow') },
+    { id: 'ease_inout', title: 'Aplicar Suavizado Ease In-Out', category: 'Animación y Efectos', shortcut: 'F9', icon: Activity, action: () => onApplyEasing('easeInOut') },
     { id: 'ease_elastic', title: 'Aplicar Física Spring / Elástico', category: 'Animación y Efectos', icon: Zap, action: () => onApplyEasing('elastic') },
     { id: 'ease_bounce', title: 'Aplicar Rebote Bounce', category: 'Animación y Efectos', icon: Zap, action: () => onApplyEasing('bounce') },
 
@@ -170,13 +165,14 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           <input
             ref={inputRef}
             type="text"
+            aria-label="Buscar comando o acción"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Escribe un comando o busca una acción... (ej. Rectángulo, Exportar, Alinear)"
+            placeholder="Escribe un comando o busca una acción… (ej. Rectángulo, Exportar, Alinear)"
             className="w-full bg-transparent text-sm text-zinc-100 placeholder-zinc-500 outline-none"
           />
           <kbd className="hidden sm:inline text-[10px] font-mono text-zinc-500 bg-zinc-850 px-1.5 py-0.5 rounded border border-zinc-750">
@@ -195,14 +191,15 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               const isSelected = idx === selectedIndex;
               const Icon = cmd.icon;
               return (
-                <div
+                <button
                   key={cmd.id}
+                  type="button"
                   onClick={() => {
                     cmd.action();
                     onClose();
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`px-3 py-2 rounded-xl flex items-center justify-between cursor-pointer transition-all ${
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer transition-colors ${
                     isSelected
                       ? 'bg-blue-600/20 text-white border border-blue-500/50'
                       : 'text-zinc-300 hover:bg-zinc-900 border border-transparent'
@@ -210,13 +207,13 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                      className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${
                         isSelected
                           ? 'bg-blue-600 text-white'
                           : 'bg-zinc-900 text-zinc-400 border border-zinc-800'
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
+                      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-semibold truncate">{cmd.title}</div>
@@ -228,7 +225,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                       {cmd.shortcut}
                     </kbd>
                   )}
-                </div>
+                </button>
               );
             })
           )}

@@ -73,16 +73,18 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
             <div className="flex items-center gap-2 pt-2">
               <button
+                type="button"
                 onClick={this.handleReload}
-                className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all shadow-md shadow-blue-600/30 cursor-pointer"
+                className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors shadow-sm cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Recargar App</span>
               </button>
 
               <button
+                type="button"
                 onClick={this.handleClearAndReload}
-                className="flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium py-2.5 px-3 rounded-xl transition-all cursor-pointer"
+                className="flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium py-2.5 px-3 rounded-xl transition-colors cursor-pointer"
                 title="Limpiar datos guardados y recargar"
               >
                 <Trash2 className="w-4 h-4 text-zinc-400" />

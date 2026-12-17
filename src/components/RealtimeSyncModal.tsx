@@ -131,9 +131,9 @@ export const RealtimeSyncModal: React.FC<RealtimeSyncModalProps> = ({ isOpen, on
             </div>
             <div>
               <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
-                <span>Comunicaciones Instantáneas & WebSockets</span>
+                <span>Comunicaciones Instantáneas &amp; WebSockets</span>
                 <span
-                  className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${
+                  className={`text-[10px] px-2 py-0.5 rounded font-mono font-bold ${
                     status === 'connected'
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                       : status === 'connecting'
@@ -142,10 +142,10 @@ export const RealtimeSyncModal: React.FC<RealtimeSyncModalProps> = ({ isOpen, on
                   }`}
                 >
                   {status === 'connected'
-                    ? '● WebSocket Conectado'
+                    ? 'WebSocket Conectado'
                     : status === 'connecting'
-                    ? 'Conectando...'
-                    : '● Sincronización Local Activa'}
+                    ? 'Conectando…'
+                    : 'Sincronización Local Activa'}
                 </span>
               </h2>
               <p className="text-xs text-zinc-400">
@@ -154,8 +154,10 @@ export const RealtimeSyncModal: React.FC<RealtimeSyncModalProps> = ({ isOpen, on
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar panel de sincronización"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -193,9 +195,9 @@ export const RealtimeSyncModal: React.FC<RealtimeSyncModalProps> = ({ isOpen, on
                 }`}
               >
                 {status === 'connected'
-                  ? '✓ Conectado a Servidor'
+                  ? 'Conectado a Servidor'
                   : status === 'connecting'
-                  ? '⏳ Conectando...'
+                  ? 'Conectando…'
                   : 'Desconectado (Opcional)'}
               </p>
               <p className="text-[10px] text-zinc-500">
@@ -209,8 +211,10 @@ export const RealtimeSyncModal: React.FC<RealtimeSyncModalProps> = ({ isOpen, on
             <h3 className="font-bold text-zinc-200 text-xs flex items-center justify-between">
               <span>Configuración del Nodo</span>
               <button
+                type="button"
                 onClick={handleToggleSync}
-                className={`px-2.5 py-1 rounded text-[11px] font-bold transition-all cursor-pointer ${
+                aria-pressed={isSyncEnabled}
+                className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
                   isSyncEnabled
                     ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
                     : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
@@ -230,7 +234,7 @@ export const RealtimeSyncModal: React.FC<RealtimeSyncModalProps> = ({ isOpen, on
                   value={clientNameInput}
                   onChange={(e) => handleNameChange(e.target.value)}
                   className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-1.5 text-xs text-zinc-100 focus:outline-none focus:border-blue-500"
-                  placeholder="Tu nombre..."
+                  placeholder="Tu nombre…"
                 />
               </div>
 
@@ -308,7 +312,7 @@ export const RealtimeSyncModal: React.FC<RealtimeSyncModalProps> = ({ isOpen, on
             <div className="bg-zinc-950 border border-zinc-850 rounded-xl p-2.5 h-28 overflow-y-auto custom-scrollbar font-mono text-[10px] space-y-1">
               {logs.length === 0 ? (
                 <div className="text-zinc-400 text-center py-6">
-                  Esperando eventos de comunicación en tiempo real...
+                  Esperando eventos de comunicación en tiempo real…
                 </div>
               ) : (
                 logs.map((log) => (

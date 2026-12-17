@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Composition } from '../types';
-import { X, Settings, Check, Palette, Sparkles } from 'lucide-react';
+import { X, Settings, Check, Maximize2 } from 'lucide-react';
 import { adaptCompositionToDimensions } from '../utils/templateAdapter';
 
 interface CompSettingsModalProps {
@@ -90,10 +90,12 @@ export const CompSettingsModal: React.FC<CompSettingsModalProps> = ({
             </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 text-zinc-400 hover:text-white rounded hover:bg-zinc-800"
+            aria-label="Cerrar ajustes de composición"
+            className="p-1 text-zinc-400 hover:text-white rounded hover:bg-zinc-800 cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -166,7 +168,7 @@ export const CompSettingsModal: React.FC<CompSettingsModalProps> = ({
           {/* Smart Reframe Checkbox Toggle */}
           <div className="p-2.5 rounded-lg bg-zinc-900/60 border border-zinc-800 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-400" />
+              <Maximize2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
               <div>
                 <span className="text-xs font-semibold text-zinc-200 block">
                   Reframe Inteligente de Capas
@@ -183,7 +185,7 @@ export const CompSettingsModal: React.FC<CompSettingsModalProps> = ({
                 onChange={(e) => setReframeElements(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-8 h-4 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-600" />
+              <div className="w-8 h-4 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-transform peer-checked:bg-emerald-600" />
             </label>
           </div>
 

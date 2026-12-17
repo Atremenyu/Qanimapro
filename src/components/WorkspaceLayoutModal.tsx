@@ -6,7 +6,7 @@ import {
   PenTool,
   Eye,
   Type,
-  Sparkles,
+  Star,
   Sliders,
   Palette,
   Layers,
@@ -53,7 +53,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   'pen-tool': PenTool,
   eye: Eye,
   type: Type,
-  sparkles: Sparkles,
+  sparkles: Star,
   sliders: Sliders,
   palette: Palette,
   layers: Layers,
@@ -79,6 +79,7 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
   const [editName, setEditName] = useState('');
   const [editDesc, setEditDesc] = useState('');
   const [importStatus, setImportStatus] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const jsonFileInputRef = useRef<HTMLInputElement>(null);
 
   if (!isOpen) return null;
@@ -133,12 +134,11 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
   };
 
   const handleDelete = (id: string) => {
-    if (confirm('¿Eliminar este espacio de trabajo personalizado?')) {
-      deleteCustomLayout(id);
-      refreshList();
-      if (selectedLayoutId === id) {
-        setSelectedLayoutId('layout_default');
-      }
+    deleteCustomLayout(id);
+    setConfirmDeleteId(null);
+    refreshList();
+    if (selectedLayoutId === id) {
+      setSelectedLayoutId('layout_default');
     }
   };
 
@@ -205,7 +205,7 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
         {/* Header */}
         <div className="px-5 py-4 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
+            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm">
               <Layout className="w-5 h-5" />
             </div>
             <div>
@@ -218,7 +218,9 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Cerrar espacios de trabajo"
             className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -228,6 +230,7 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
         {/* Navigation Tabs */}
         <div className="px-5 bg-zinc-950/60 border-b border-zinc-800/80 flex items-center gap-2 pt-2 shrink-0">
           <button
+            type="button"
             onClick={() => setActiveTab('presets')}
             className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'presets'
@@ -235,7 +238,7 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                 : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/40'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Layers className="w-3.5 h-3.5" />
             <span>Modos de Enfoque ({builtInLayouts.length})</span>
           </button>
 
@@ -287,9 +290,9 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                 return (
                   <div
                     key={layout.id}
-                    className={`p-4 rounded-xl border transition-all flex flex-col justify-between ${
+                    className={`p-4 rounded-xl border transition-colors flex flex-col justify-between ${
                       isActive
-                        ? 'bg-blue-950/25 border-blue-500/80 shadow-md shadow-blue-500/10'
+                        ? 'bg-blue-950/25 border-blue-500/80 shadow-sm'
                         : 'bg-zinc-950/70 border-zinc-800 hover:border-zinc-700'
                     }`}
                   >
@@ -357,8 +360,9 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                     <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between">
                       <div className="text-[10px] text-zinc-500 font-mono">Modo de Fábrica</div>
                       <button
+                        type="button"
                         onClick={() => handleApply(layout)}
-                        className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+                        className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
                           isActive
                             ? 'bg-blue-600 text-white shadow-xs'
                             : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200'
@@ -387,8 +391,9 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                     Ajusta los paneles arrastrando sus bordes, activa o desactiva herramientas en el lienzo y guarda tu configuración única.
                   </p>
                   <button
+                    type="button"
                     onClick={() => setActiveTab('saveCurrent')}
-                    className="mt-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-md shadow-blue-600/20"
+                    className="mt-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Guardar Espacio Actual</span>
@@ -404,9 +409,9 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                     return (
                       <div
                         key={layout.id}
-                        className={`p-4 rounded-xl border transition-all flex flex-col justify-between ${
+                        className={`p-4 rounded-xl border transition-colors flex flex-col justify-between ${
                           isActive
-                            ? 'bg-blue-950/25 border-blue-500/80 shadow-md shadow-blue-500/10'
+                            ? 'bg-blue-950/25 border-blue-500/80 shadow-sm'
                             : 'bg-zinc-950/70 border-zinc-800 hover:border-zinc-700'
                         }`}
                       >
@@ -457,19 +462,33 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                                 </button>
                               )}
                               <button
+                                type="button"
                                 onClick={() => handleDuplicate(layout)}
                                 title="Duplicar diseño"
+                                aria-label="Duplicar diseño"
                                 className="p-1 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 rounded cursor-pointer"
                               >
                                 <Copy className="w-3.5 h-3.5" />
                               </button>
-                              <button
-                                onClick={() => handleDelete(layout.id)}
-                                title="Eliminar diseño"
-                                className="p-1 text-red-400/80 hover:text-red-400 hover:bg-red-500/10 rounded cursor-pointer"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
+                              {confirmDeleteId === layout.id ? (
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete(layout.id)}
+                                  className="px-1.5 py-0.5 bg-red-600 hover:bg-red-500 text-white text-[10px] font-semibold rounded cursor-pointer"
+                                >
+                                  Confirmar
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteId(layout.id)}
+                                  title="Eliminar diseño"
+                                  aria-label="Eliminar diseño"
+                                  className="p-1 text-red-400/80 hover:text-red-400 hover:bg-red-500/10 rounded cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
                             </div>
                           </div>
 
@@ -479,7 +498,7 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                               value={editDesc}
                               onChange={(e) => setEditDesc(e.target.value)}
                               className="w-full bg-zinc-900 border border-zinc-700 text-xs px-2 py-1 rounded text-zinc-300 outline-none mb-2"
-                              placeholder="Descripción del diseño..."
+                              placeholder="Descripción del diseño…"
                             />
                           ) : (
                             <p className="text-xs text-zinc-400 leading-relaxed mb-3">
@@ -530,8 +549,9 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                           </button>
 
                           <button
+                            type="button"
                             onClick={() => handleApply(layout)}
-                            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+                            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
                               isActive
                                 ? 'bg-blue-600 text-white shadow-xs'
                                 : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200'
@@ -570,7 +590,7 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                   <input
                     type="text"
                     required
-                    placeholder="p. ej., Mi Setup 4K, Modo Animación Rápida..."
+                    placeholder="p. ej., Mi Setup 4K, Modo Animación Rápida…"
                     value={saveName}
                     onChange={(e) => setSaveName(e.target.value)}
                     className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-blue-500 outline-none text-xs"
@@ -583,7 +603,7 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                   </label>
                   <input
                     type="text"
-                    placeholder="Finalidad del espacio de trabajo..."
+                    placeholder="Finalidad del espacio de trabajo…"
                     value={saveDesc}
                     onChange={(e) => setSaveDesc(e.target.value)}
                     className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-blue-500 outline-none text-xs"
@@ -601,7 +621,7 @@ export const WorkspaceLayoutModal: React.FC<WorkspaceLayoutModalProps> = ({
                         key={id}
                         type="button"
                         onClick={() => setSaveIcon(id)}
-                        className={`p-2 rounded flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                        className={`p-2 rounded flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
                           saveIcon === id ? 'bg-blue-600 text-white font-bold' : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
                         }`}
                       >

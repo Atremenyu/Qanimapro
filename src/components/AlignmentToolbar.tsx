@@ -51,7 +51,8 @@ export const AlignmentToolbar: React.FC<AlignmentToolbarProps> = ({
         <button
           type="button"
           onClick={() => setAlignToCanvas(!alignToCanvas)}
-          className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold transition-all cursor-pointer ${
+          aria-pressed={alignToCanvas}
+          className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold transition-colors cursor-pointer ${
             alignToCanvas
               ? 'bg-blue-600/30 text-blue-300 border border-blue-500/40'
               : 'bg-zinc-800 text-zinc-400 border border-zinc-700/60 hover:text-zinc-200'
